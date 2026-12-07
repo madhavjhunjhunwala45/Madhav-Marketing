@@ -333,7 +333,7 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--madhav-scroll-offset,100px)
 .mm-ingredient-preview .ingredient-profile-link{margin-top:auto;padding-top:16px;align-self:flex-start}
 .mm-ingredient-subtitle{font-family:var(--serif);font-style:italic;color:var(--muted);margin:12px 0}
 .mm-ingredient-section{border-top:1px solid var(--line);padding-top:22px;margin-top:22px;min-width:0}
-.mm-ingredient-section h3,.mm-ingredient-range-heading{font:600 1.05rem/1.5 var(--sans);letter-spacing:0;color:var(--forest);margin:0 0 12px}
+.mm-ingredient-section h2,.mm-ingredient-range-heading{font:600 1.05rem/1.5 var(--sans);letter-spacing:0;color:var(--forest);margin:0 0 12px}
 .mm-ingredient-section h4{font:600 .8rem/1.6 var(--sans);margin:16px 0 6px;color:var(--forest)}
 .mm-ingredient-section p,.mm-ingredient-section li{font-size:.85rem;line-height:1.8;color:var(--muted);overflow-wrap:anywhere}
 .mm-ingredient-section p{margin:0 0 12px}.mm-ingredient-section ul{padding-left:20px;margin:0 0 16px}
@@ -343,7 +343,7 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--madhav-scroll-offset,100px)
 .ingredient-selected .ingredient-image-frame{height:clamp(220px,27vw,390px);width:100%}
 .ingredient-selected .ingredient-picture img{height:100%;min-height:0;max-height:none;width:100%;object-fit:cover}
 @media(hover:hover){.mm-ingredient-card-link:hover{text-decoration:underline;text-underline-offset:5px}}
-@media(max-width:767px){.mm-ingredient-section h3,.mm-ingredient-range-heading{font-size:1rem}.ingredient-selected .ingredient-picture img{max-height:300px}}
+@media(max-width:767px){.mm-ingredient-section h2,.mm-ingredient-range-heading{font-size:1rem}.ingredient-selected .ingredient-picture img{max-height:300px}}
 
 .mm-ingredient-rich.ingredient-selected{display:block}
 .mm-ingredient-profile-hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:30px;background:var(--paper)}

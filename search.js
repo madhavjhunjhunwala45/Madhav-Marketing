@@ -34,7 +34,7 @@
         '@type': 'Offer',
         price: item.unitPrice.toFixed(2),
         priceCurrency: 'INR',
-        url: meta.canonical,
+        url: item.pack && Number.isInteger(item.formatIndex) ? meta.canonical + '&format=' + item.formatIndex : meta.canonical,
         sku: item.sku,
         ...(item.pack ? { name: meta.product.title + ' — ' + item.pack } : {})
       }));
@@ -72,7 +72,14 @@
     const canonical = new URL(path || '/', origin + '/');
     // The switcher is a display preference, not a server-rendered language route.
     // Keep one canonical until independently crawlable translations exist.
-    return { kind, id, title: translate(title), description: translate(description), canonical: canonical.href,
+    let snippet = translate(description);
+    if (kind === 'product' && product) {
+      const offers = offersFor({ id, product, canonical: canonical.href });
+      const prices = offers.map(offer => '₹' + Number(offer.price));
+      snippet = snippet.replace(/\{price(\d+)\}/g, (_, index) => prices[index] || '');
+      if (/\{price\d+\}/.test(description) && !prices.length) snippet = translate(product.description);
+    }
+    return { kind, id, title: translate(title), description: snippet, canonical: canonical.href,
       image: absolute(image), language: locale, index, product, ingredient };
   }
 

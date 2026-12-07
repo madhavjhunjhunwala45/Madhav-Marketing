@@ -65,7 +65,7 @@
   }
   function section(body, title) {
     const element = node('section', '', 'mm-ingredient-section');
-    element.append(node('h3', title)); body.append(element); return element;
+    element.append(node('h2', title)); body.append(element); return element;
   }
   function benefitList(uses) {
     const list = node('ul', '', 'mm-ingredient-uses');
@@ -107,6 +107,17 @@
     const firstRow = firstProduct && (firstProduct[1].formats || [firstProduct[1]]).flatMap(format => format.ingredients || []).find(row => aliases[row[0]] === id);
     const previewBenefit = firstRow && window.MadhavIngredientNotes?.get(firstProduct[0], firstRow[0])?.benefit;
     body.append(node('p', copy?.hook || (!full && previewBenefit) || item.shortBenefit, 'ingredient-benefit'));
+    if (full && used.length) {
+      const introLinks = node('p', '', 'ingredient-formula-links');
+      introLinks.append(node('span', 'Key Formulations'), document.createTextNode(': '));
+      used.forEach(([key, product], index) => {
+        if (index) introLinks.append(document.createTextNode(' · '));
+        const link = node('a', product.title, 'text-link');
+        link.href = 'product.html?product=' + encodeURIComponent(product.slug || key) + '#composition';
+        introLinks.append(link);
+      });
+      body.append(introLinks);
+    }
     if (!full) {
       if (copy?.summary) body.append(node('h3', 'Key Uses', 'mm-ingredient-label'), benefitList(copy.uses.slice(0, 2)));
       if (used.length) {

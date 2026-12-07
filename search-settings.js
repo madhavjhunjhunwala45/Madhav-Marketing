@@ -13,6 +13,96 @@ window.madhavSearchSettings = {
     title: 'Ayurvedic Ingredient Guide | Madhav Marketing',
     description: 'Explore the ingredients in Madhav Marketing’s Ayurvedic preparations, with source photographs, traditional properties, research references and composition guides.',
     profiles: {
+  "turmeric": {
+    "description": "Turmeric · Haldi in Dard Haran Capsule. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "ginger": {
+    "description": "Ginger · Adrak in Dard Haran Capsule. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "ashwagandha": {
+    "description": "Ashwagandha in Dard Haran Oil. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "tulsi": {
+    "description": "Tulsi · Holy basil in Madhumeh Haran. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "amla": {
+    "description": "Amla · Indian gooseberry in Kabj Haran Granules. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "neem": {
+    "description": "Neem in Madhumeh Haran. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "jamun": {
+    "description": "Jamun · Indian blackberry in Madhumeh Haran. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "karela": {
+    "description": "Karela · Bitter gourd in Madhumeh Haran. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "fenugreek": {
+    "description": "Fenugreek · Methi in Madhumeh Haran. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "cinnamon": {
+    "description": "Cinnamon · Dalchini in Madhumeh Haran. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "fennel": {
+    "description": "Fennel · Saunf in Kabj Haran Granules. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "cumin": {
+    "description": "Cumin · Jeera in Kabj Haran Granules. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "garlic": {
+    "description": "Garlic · Lahsun in Hriday Rakshak Yog. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "aloe": {
+    "description": "Aloe vera · Ghritkumari in Dard Haran Capsule. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "peppermint": {
+    "description": "Peppermint · Pudina in Dard Haran Oil. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "arjuna": {
+    "description": "Arjuna in Hriday Rakshak Yog. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "haritaki": {
+    "description": "Haritaki · Harad in Dard Haran Capsule. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "nirgundi": {
+    "description": "Nirgundi in Dard Haran Capsule. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "pippali": {
+    "description": "Pippali · Long pepper in Dard Haran Capsule. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "daruhaldi": {
+    "description": "Daruhaldi · Indian barberry in Madhumeh Haran. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "brahmi": {
+    "description": "Brahmi in Madhumeh Haran BKR. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "shatavari": {
+    "description": "Shatavari in Madhumeh Haran. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "safed-musli": {
+    "description": "Safed musli in Madhumeh Haran. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "vidang": {
+    "description": "Vidang · False black pepper in Kabj Haran Granules. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "nagarmotha": {
+    "description": "Nagarmotha · Musta in Arshharan Syrup. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "chitrak": {
+    "description": "Chitrak in Arshharan Capsules. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "kutaja": {
+    "description": "Kutaja in Arshharan Syrup. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "liquorice": {
+    "description": "Liquorice · Mulethi in Kabj Haran Granules. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "bel": {
+    "description": "Bael fruit · Bel in Madhumeh Haran. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
+  "vasant-kusumakar": {
+    "description": "Vasant Kusumakar Ras in Madhumeh Haran BKR. Explore listed forms, pack quantities and matching Madhav Marketing products."
+  },
       "clove": {
         "description": "Clove (Laung) in Dard Haran Capsule and Dard Haran Oil. Compare its label names, listed parts, amounts and separate oral and external uses."
       },
@@ -35,8 +125,26 @@ window.madhavSearchSettings = {
   // Without an override, the existing product name and description are used.
   products: {
     'dard-capsule': {
-      "title": "Dard Haran Capsule | Joint & Muscle Care | Madhav Marketing",
-      "description": "Dard Haran Capsule is the oral formulation in our joint and muscle care range. See the 30-capsule pack, price, composition and printed directions.",
+      "title": "Dard Haran Capsule for Joint & Body Discomfort",
+      "description": "Dard Haran Capsule is an oral Ayurvedic formulation for joint and body discomfort. View ingredients, label directions and the 30-capsule pack at {price0}.",
+      "buyerFaqs": [
+        {
+          "question": "How should I take Dard Haran Capsule?",
+          "answerSource": "directions"
+        },
+        {
+          "question": "How long does one pack last?",
+          "answer": "At two capsules a day, the pack of 30 lasts 15 days."
+        },
+        {
+          "question": "Can I use it with my regular medicines?",
+          "answer": "Ask your prescriber to review the ingredient panel alongside your medicines before starting. Continue prescribed treatment as directed."
+        },
+        {
+          "question": "Who should seek medical advice before use?",
+          "answer": "Ask a qualified clinician before use during pregnancy or breastfeeding, or before giving this product to a child."
+        }
+      ],
       "faqHeading": "Questions about Dard Haran Capsule",
       "faqs": [
         {
@@ -57,8 +165,26 @@ window.madhavSearchSettings = {
       ]
     },
     'dard-oil': {
-      title: 'Dard Haran Oil | Ayurvedic Massage Oil | Madhav Marketing',
-      description: 'Dard Haran Oil is an Ayurvedic oil for joint and muscle massage. Compare 50 ml and 100 ml packs, prices, ingredients and external-use directions.',
+      title: "Dard Haran Oil for Knee & Muscle Massage",
+      description: "Explore Dard Haran Oil for gentle knee, joint and muscle massage. Compare 50 ml at {price0} and 100 ml at {price1}. See ingredients and how to apply.",
+      "buyerFaqs": [
+        {
+          "question": "How do I apply Dard Haran Oil?",
+          "answerSource": "application"
+        },
+        {
+          "question": "How long does one pack last?",
+          "answer": "The 100 ml label specifies 3–5 ml per application, or about 20–33 applications per bottle."
+        },
+        {
+          "question": "Can I use it with my regular medicines?",
+          "answer": "Ask a pharmacist before applying this oil and a pain-relief gel to the same area."
+        },
+        {
+          "question": "Who should seek medical advice before use?",
+          "answer": "Avoid use if you are allergic to a listed ingredient. Apply only to intact skin, away from the eyes and mouth."
+        }
+      ],
       faqHeading: 'Questions about Dard Haran Oil',
       faqs: [
         { id: 'use', question: 'What is Dard Haran Oil used for?', answerSource: 'benefits' },
@@ -67,8 +193,26 @@ window.madhavSearchSettings = {
       ]
     },
     'kabi-haran': {
-      "title": "Kabj Haran Granules | Constipation Care | Madhav Marketing",
-      "description": "Kabj Haran Granules is a 100 g formulation traditionally used for occasional constipation. View price, ingredients, label directions and precautions.",
+      "title": "Kabj Haran Granules for Occasional Constipation",
+      "description": "Explore Kabj Haran Granules for occasional constipation and gas. See the Senna, Saunf and Ajwain formula, pack precautions and price of {price0} for 100 g.",
+      "buyerFaqs": [
+        {
+          "question": "How should I take Kabj Haran Granules?",
+          "answerSource": "directions"
+        },
+        {
+          "question": "How long does one pack last?",
+          "answer": "Divide the pack quantity by the total amount your clinician advises per day. Pack size alone does not set a course of treatment."
+        },
+        {
+          "question": "Can I use it with my regular medicines?",
+          "answer": "Ask your prescriber to review the ingredient panel alongside your medicines before starting. Continue prescribed treatment as directed."
+        },
+        {
+          "question": "Who should seek medical advice before use?",
+          "answerSource": "precautions"
+        }
+      ],
       "faqHeading": "Questions about Kabj Haran Granules",
       "faqs": [
         {
@@ -89,8 +233,26 @@ window.madhavSearchSettings = {
       ]
     },
     'madhumeh-value': {
-      title: 'Madhumeh Haran | Karela Jamun Churan | Madhav Marketing',
-      description: 'Madhumeh Haran is a 200 g Karela Jamun Churan for traditional metabolic wellbeing. See price, composition, label directions and compare Madhumeh Haran BKR.',
+      title: "Madhumeh Haran Karela Jamun Churna, 200 g",
+      description: "Madhumeh Haran combines Karela and Jamun in a churna for metabolic wellness. See the composition per gram, label directions and 200 g pack at {price0}.",
+      "buyerFaqs": [
+        {
+          "question": "How should I take Madhumeh Haran?",
+          "answerSource": "directions"
+        },
+        {
+          "question": "How long does one pack last?",
+          "answer": "At the labelled total of 3–6 g per day, 200 g supplies roughly 33–67 days."
+        },
+        {
+          "question": "Can I use it with my regular medicines?",
+          "answer": "Ask your prescriber to review the ingredient panel alongside your medicines before starting. Continue prescribed treatment as directed."
+        },
+        {
+          "question": "Who should seek medical advice before use?",
+          "answer": "Ask a qualified clinician before use during pregnancy or breastfeeding, or before giving this product to a child."
+        }
+      ],
       faqHeading: 'Questions about Madhumeh Haran',
       faqs: [
         { id: 'use', question: 'What is Madhumeh Haran?', answerSource: 'benefits' },
@@ -99,8 +261,26 @@ window.madhavSearchSettings = {
       ]
     },
     'madhumeh-premium': {
-      title: 'Madhumeh Haran BKR | Karela Jamun Yog | Madhav Marketing',
-      description: 'Explore Madhumeh Haran BKR, a 200 g Karela Jamun formulation listing Basant kusumakar at 10 mg per gram. See price, full composition and pack guidance.',
+      title: "Madhumeh Haran BKR with Vasant Kusumakar Ras",
+      description: "Explore the {price0} Madhumeh Haran BKR 200 g pack. See how its Karela and Jamun formula with Vasant Kusumakar Ras compares with Madhumeh Haran.",
+      "buyerFaqs": [
+        {
+          "question": "How should I take Madhumeh Haran BKR?",
+          "answerSource": "directions"
+        },
+        {
+          "question": "How long does one pack last?",
+          "answer": "Divide the pack quantity by the total amount your clinician advises per day. Pack size alone does not set a course of treatment."
+        },
+        {
+          "question": "Can I use it with my regular medicines?",
+          "answer": "Ask your prescriber to review the ingredient panel alongside your medicines before starting. Continue prescribed treatment as directed."
+        },
+        {
+          "question": "Who should seek medical advice before use?",
+          "answer": "Ask a qualified clinician before use during pregnancy or breastfeeding, or before giving this product to a child."
+        }
+      ],
       faqHeading: 'Questions about Madhumeh Haran BKR',
       faqs: [
         { id: 'use', question: 'What is Madhumeh Haran BKR?', answerSource: 'benefits' },
@@ -109,8 +289,26 @@ window.madhavSearchSettings = {
       ]
     },
     'hriday-rakshak': {
-      "title": "Hriday Rakshak Yog | Heart Wellness | Madhav Marketing",
-      "description": "Explore Hriday Rakshak Yog, a 200 g heart-wellness formulation with Arjuna bark, garlic and Ashwagandha. See price, composition and label guidance.",
+      "title": "Hriday Rakshak Yog with Arjuna Bark for Heart Wellness",
+      "description": "Explore Hriday Rakshak Yog, an Ayurvedic heart wellness formulation with Arjuna bark, garlic and Ashwagandha. See composition and price of {price0} for 200 g.",
+      "buyerFaqs": [
+        {
+          "question": "How should I take Hriday Rakshak Yog?",
+          "answerSource": "directions"
+        },
+        {
+          "question": "How long does one pack last?",
+          "answer": "Divide the pack quantity by the total amount your clinician advises per day. Pack size alone does not set a course of treatment."
+        },
+        {
+          "question": "Can I use it with my regular medicines?",
+          "answer": "Ask your prescriber to review the ingredient panel alongside your medicines before starting. Continue prescribed treatment as directed."
+        },
+        {
+          "question": "Who should seek medical advice before use?",
+          "answer": "Seek emergency care for sudden or severe chest pain."
+        }
+      ],
       "faqHeading": "Questions about Hriday Rakshak Yog",
       "faqs": [
         {
@@ -131,8 +329,26 @@ window.madhavSearchSettings = {
       ]
     },
     'arshharan': {
-      "title": "Arshharan Syrup | Piles Care | Madhav Marketing",
-      "description": "Explore Arshharan Syrup for traditional piles care in a 300 ml pack. See price, full composition, printed directions and the capsule-format comparison.",
+      "title": "Arshharan Syrup for Piles & Fissure Discomfort",
+      "description": "Looking for an Ayurvedic piles syrup? Explore Arshharan Syrup, its ingredients, label directions and precautions. The 300 ml bottle costs {price0}.",
+      "buyerFaqs": [
+        {
+          "question": "How should I take Arshharan Syrup?",
+          "answerSource": "directions"
+        },
+        {
+          "question": "How long does one pack last?",
+          "answer": "At the labelled total of 40–50 ml per day, 300 ml supplies about 6–7½ days."
+        },
+        {
+          "question": "Can I use it with my regular medicines?",
+          "answer": "Ask your prescriber to review the ingredient panel alongside your medicines before starting. Continue prescribed treatment as directed."
+        },
+        {
+          "question": "Who should seek medical advice before use?",
+          "answer": "Have new or recurring rectal bleeding assessed by a clinician. Seek urgent care for heavy or continuous bleeding."
+        }
+      ],
       "faqHeading": "Questions about Arshharan Syrup",
       "faqs": [
         {
@@ -153,8 +369,26 @@ window.madhavSearchSettings = {
       ]
     },
     'arshharan-capsules': {
-      "title": "Arshharan Capsules | Piles Care | Madhav Marketing",
-      "description": "Explore Arshharan Capsules for traditional piles care. View the 30-capsule pack, price, composition, label guidance and comparison with Arshharan Syrup.",
+      "title": "Arshharan Capsules for Piles & Fissure Discomfort",
+      "description": "Explore Arshharan Capsules for piles and fissure discomfort. Check the capsule ingredients, compare the syrup and view the 30-capsule pack at {price0}.",
+      "buyerFaqs": [
+        {
+          "question": "How should I take Arshharan Capsules?",
+          "answerSource": "directions"
+        },
+        {
+          "question": "How long does one pack last?",
+          "answer": "Divide the pack quantity by the total amount your clinician advises per day. Pack size alone does not set a course of treatment."
+        },
+        {
+          "question": "Can I use it with my regular medicines?",
+          "answer": "Ask your prescriber to review the ingredient panel alongside your medicines before starting. Continue prescribed treatment as directed."
+        },
+        {
+          "question": "Who should seek medical advice before use?",
+          "answer": "Have new or recurring rectal bleeding assessed by a clinician. Seek urgent care for heavy or continuous bleeding."
+        }
+      ],
       "faqHeading": "Questions about Arshharan Capsules",
       "faqs": [
         {

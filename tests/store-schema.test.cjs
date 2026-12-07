@@ -26,7 +26,7 @@ for (const [id, product] of Object.entries(products)) {
       const offer = offers[i], price = expected[i];
       assert.equal(offer.price, price.unitPrice.toFixed(2), file + ': rupees, never paise');
       assert.equal(offer.priceCurrency, 'INR'); assert.equal(offer.sku, price.sku);
-      assert.equal(offer.url, settings.origin + '/product.html?product=' + (products[id].slug || id));
+      assert.equal(offer.url, settings.origin + '/product.html?product=' + (products[id].slug || id) + (price.pack ? '&format=' + price.formatIndex : ''));
       for (const key of ['availability', 'priceValidUntil', 'review', 'aggregateRating']) assert(!(key in offer));
       if (expected.length > 1) assert(d.querySelector('.mm-pack-prices').textContent.includes('₹' + price.unitPrice.toFixed(2)));
     }

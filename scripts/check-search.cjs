@@ -77,7 +77,7 @@ for (const item of all) {
     assert.equal(offers.length, prices.length, item.id + ': all real retail packs have offers');
     offers.forEach((offer, i) => {
       assert.equal(offer['@type'], 'Offer'); assert.equal(offer.priceCurrency, 'INR');
-      assert.equal(offer.price, prices[i].unitPrice.toFixed(2)); assert.equal(offer.url, item.url);
+      assert.equal(offer.price, prices[i].unitPrice.toFixed(2)); assert.equal(offer.url, item.url + (prices[i].pack ? '&format=' + prices[i].formatIndex : ''));
       assert.equal(offer.sku, prices[i].sku); assert(!offer.availability && !offer.priceValidUntil);
     });
     assert.equal(document.querySelector('.store-product-price').textContent,

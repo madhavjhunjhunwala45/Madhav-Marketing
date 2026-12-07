@@ -65,13 +65,13 @@ function render(template, query, kind, id, format) {
   // Put verified product answers in the served HTML, using the existing care layout.
   // Native disclosures work without JavaScript and remain intact during pack changes.
   const productSearch = product && settings.products[id];
-  if (productSearch?.faqs?.length) {
+  if (productSearch?.buyerFaqs?.length) {
     const care = document.querySelector('#directions .directions-grid > div:last-child');
     if (!care) throw new Error('Missing directions container for product FAQs: ' + id);
     const article = document.createElement('article'); article.id = 'product-questions';
     const heading = document.createElement('h3'); heading.textContent = productSearch.faqHeading;
     const list = document.createElement('div'); list.className = 'faq-list';
-    for (const item of productSearch.faqs) {
+    for (const item of productSearch.buyerFaqs) {
       const answer = item.answerSource ? product[item.answerSource] : item.answer;
       if (typeof answer !== 'string' || !answer.trim()) throw new Error('Missing verified FAQ answer: ' + id + '/' + item.id);
       const detail = document.createElement('details'); detail.setAttribute('data-seo-faq', '');

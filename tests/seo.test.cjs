@@ -28,7 +28,7 @@ for (const item of [{ file:'index.html', url:settings.origin+'/' },{ file:'_sear
       assert.equal(offers.length, prices.length, item.file + ': offers match retail packs');
       offers.forEach((offer, i) => {
         assert.equal(offer['@type'], 'Offer'); assert.equal(offer.price, prices[i].unitPrice.toFixed(2));
-        assert.equal(offer.priceCurrency, 'INR'); assert.equal(offer.url, item.url);
+        assert.equal(offer.priceCurrency, 'INR'); assert.equal(offer.url, item.url + (prices[i].pack ? '&format=' + prices[i].formatIndex : ''));
         assert(!offer.availability && !offer.priceValidUntil);
       });
     }
@@ -66,19 +66,19 @@ for(const file of ['_search/product-dard-oil.html','_search/product-dard-oil-for
   assert.equal(d.querySelector('h1').textContent,oil.title);
   assert.equal(d.title,oilSearch.title);
   assert.equal(d.querySelector('link[rel="canonical"]').href,settings.origin+'/product.html?product=dard-oil');
-  assert.equal(questions.length,3,'both packs share one set of factual product answers');
-  assert.equal(questions[0].querySelector('p').textContent,oil.benefits,'use answer comes from the verified catalogue');
-  assert.equal(questions[2].querySelector('p').textContent,oil.application,'both packs share palm-warming and gentle-massage instructions');
+  assert.equal(questions.length,4,'both packs share the four buyer questions');
+  assert.equal(questions[0].querySelector('p').textContent,oil.application);
+  assert.match(questions[1].textContent,/20–33/);
   assert.equal(d.querySelector('#mm-gentle-massage span').textContent,oil.application);
   const packIndex=file.includes('format-1')?1:0;
   assert.equal(d.querySelector('#product-directions').textContent,oil.formats[packIndex].directions,'printed pack directions stay separate and unchanged');
-  assert(questions[1].textContent.includes('only the pack size differs'));
-  assert(questions[1].textContent.includes('per 100 ml'));
+  assert(oilSearch.faqs.find(q=>q.id==='packs').answer.includes('only the pack size differs'));
+  assert(oilSearch.faqs.find(q=>q.id==='packs').answer.includes('per 100 ml'));
   assert(d.querySelector('#mm-category-crumb[href="joint-muscle-care.html"]'));
 }
 // Every actual product now has its own source-backed answers, without inheriting another product's directions.
 for(const [id,product] of Object.entries(c.window.productCatalogue)){
-  const entry=settings.products[id];assert.equal(entry.faqs.length,3,id+': three product-specific answers');
+  const entry=settings.products[id];assert.equal(entry.buyerFaqs.length,4,id+': four buyer questions');
   for(const suffix of ['', '-format-0']){
     const d=load('_search/product-'+id+suffix+'.html');
     assert.equal(d.querySelectorAll('#product-questions').length,1,id+': one FAQ article');
@@ -86,7 +86,8 @@ for(const [id,product] of Object.entries(c.window.productCatalogue)){
     assert.equal(d.querySelector('#product-directions').textContent,(product.formats||[product])[0].directions);
     assert.equal(d.querySelector('#product-precautions').textContent,product.precautions);
     const answers=[...d.querySelectorAll('#product-questions details[data-seo-faq]')];
-    entry.faqs.forEach((item,i)=>{
+    assert(d.title.length < 60 && d.querySelector('meta[name="description"]').content.length < 155);
+    entry.buyerFaqs.forEach((item,i)=>{
       assert.equal(answers[i].querySelector('summary').textContent,item.question);
       assert.equal(answers[i].querySelector('p').textContent,item.answerSource?product[item.answerSource]:item.answer);
     });
@@ -197,16 +198,16 @@ for(const [id,name,count] of [['madhumeh-value','Madhumeh Haran',14],['madhumeh-
   for(const suffix of ['', '-format-0']){
     const d=load('_search/product-'+id+suffix+'.html');
     assert.equal(d.querySelector('h1').textContent,name);
-    assert.equal(d.title,entry.title);assert.equal(d.querySelector('meta[name="description"]').content,entry.description);
+    assert.equal(d.title,entry.title);assert.equal(d.querySelector('meta[name="description"]').content,entry.description.replace('{price0}','₹'+storeConfig.products.find(p=>p.productId===id).unitPrice));
     assert.equal(d.querySelector('link[rel="canonical"]').href,settings.origin+'/product.html?product='+product.slug,'new public canonical URL');
     const graph=JSON.parse(d.getElementById('madhav-structured-data').textContent)['@graph'];
     const structured=graph.find(node=>node['@type']==='Product');assert.equal(structured.name,name);
     assert.equal(structured.offers.price,storeConfig.products.find(p=>p.productId===id).unitPrice.toFixed(2));
     assert.equal(d.querySelector('#product-directions').textContent,product.directions,'no dose inferred from another formulation');
-    const faqs=[...d.querySelectorAll('#product-questions details[data-seo-faq]')];assert.equal(faqs.length,3);
-    assert.equal(faqs[0].querySelector('p').textContent,product.benefits);
-    assert.equal(faqs[2].querySelector('p').textContent,product.directions);
-    assert(faqs[1].querySelector('p').textContent.includes(count+' component')||faqs[1].querySelector('p').textContent.includes(count+'-component'));
+    const faqs=[...d.querySelectorAll('#product-questions details[data-seo-faq]')];assert.equal(faqs.length,4);
+    assert.equal(faqs[0].querySelector('p').textContent,product.directions);
+    assert(faqs[2].textContent.includes('prescribed treatment'));
+    assert(entry.faqs.find(q=>q.id==='composition').answer.includes(String(count)));
   }
   assert([...home.querySelectorAll('.product-card h3')].some(h=>h.textContent===name));
   assert([...metabolic.querySelectorAll('.product-card h3')].some(h=>h.textContent===name));
@@ -230,7 +231,7 @@ for (const [group, entry] of Object.entries(settings.categories)) {
   }
 }
 assert(settings.categories.digestion.heading.includes('occasional constipation'));
-assert(settings.products['kabi-haran'].description.includes('traditionally used for occasional constipation'));
+assert(settings.products['kabi-haran'].description.includes('occasional constipation'));
 assert(!home.querySelector('meta[name="keywords"]'), 'no hidden keyword stuffing');
 const siteGraph = JSON.parse(home.getElementById('madhav-structured-data').textContent)['@graph'];
 for (const type of ['Organization', 'WebSite']) assert.equal(siteGraph.find(n => n['@type'] === type).name, 'Madhav Marketing');
