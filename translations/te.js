@@ -1633,3 +1633,12 @@ Object.assign(window.madhavTranslations.te, {
   "5 star": "5 ★",
   "5 out of 5 stars": "5 / 5 ★"
 });
+
+Object.assign(window.madhavTranslations.te, {
+  "Private order reference": "వ్యక్తిగత ఆర్డర్ వివరాలు",
+  "Submit for verification": "ధృవీకరణకు పంపండి",
+  "Thank you. Your review is awaiting purchase verification.": "ధన్యవాదాలు. మీ కొనుగోలు ధృవీకరణ కోసం వేచి ఉంది.",
+  "Submission could not be confirmed. Please retry.": "సమర్పణను నిర్ధారించలేకపోయాము. మళ్లీ ప్రయత్నించండి.",
+  "Please try again in an hour.": "ఒక గంట తర్వాత మళ్లీ ప్రయత్నించండి.",
+  "Reviews are temporarily unavailable.": "సమీక్షలు తాత్కాలికంగా అందుబాటులో లేవు."
+});

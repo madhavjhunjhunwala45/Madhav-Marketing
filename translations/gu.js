@@ -1633,3 +1633,12 @@ Object.assign(window.madhavTranslations.gu, {
   "5 star": "5 ★",
   "5 out of 5 stars": "5 / 5 ★"
 });
+
+Object.assign(window.madhavTranslations.gu, {
+  "Private order reference": "ખાનગી ઓર્ડર સંદર્ભ",
+  "Submit for verification": "ચકાસણી માટે મોકલો",
+  "Thank you. Your review is awaiting purchase verification.": "આભાર. તમારા અભિપ્રાય માટે ખરીદીની ચકાસણી બાકી છે.",
+  "Submission could not be confirmed. Please retry.": "મોકલ્યાની પુષ્ટિ થઈ શકી નથી. ફરી પ્રયાસ કરો.",
+  "Please try again in an hour.": "એક કલાક પછી ફરી પ્રયાસ કરો.",
+  "Reviews are temporarily unavailable.": "અભિપ્રાયો હમણાં ઉપલબ્ધ નથી."
+});

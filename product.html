@@ -87,10 +87,11 @@
 <label><input type="radio" name="rating" value="5" required><span aria-hidden="true">5 ★</span><span class="mm-review-sr">5 out of 5 stars</span></label>
       </div></fieldset>
       <div class="mm-review-fields"><label>Display name<input name="name" maxlength="60" required autocomplete="nickname"></label><label>City<input name="city" maxlength="80" required autocomplete="address-level2"></label></div>
+      <label>Private order reference<input name="order" maxlength="100" required></label>
       <label>Your review<textarea name="text" maxlength="1200" rows="3" required></textarea></label>
       <label class="mm-review-consent"><input name="consent" type="checkbox" required><span>I agree to have my display name, city and review published after my purchase is verified.</span></label>
-      <div class="mm-review-buttons"><button class="mm-review-send" value="send" type="submit">Open WhatsApp</button><button class="mm-review-copy" value="copy" type="submit">Copy review</button></div>
-      <p class="mm-review-status" role="status"></p><textarea class="mm-review-manual" aria-label="Review to copy" rows="5" readonly hidden></textarea>
+      <div class="mm-review-buttons"><button class="mm-review-send" type="submit">Submit for verification</button></div>
+      <p class="mm-review-status" role="status"></p>
     </form>
   </dialog>
 </section>

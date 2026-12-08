@@ -1633,3 +1633,12 @@ Object.assign(window.madhavTranslations.pa, {
   "5 star": "5 ★",
   "5 out of 5 stars": "5 / 5 ★"
 });
+
+Object.assign(window.madhavTranslations.pa, {
+  "Private order reference": "ਨਿੱਜੀ ਆਰਡਰ ਹਵਾਲਾ",
+  "Submit for verification": "ਤਸਦੀਕ ਲਈ ਭੇਜੋ",
+  "Thank you. Your review is awaiting purchase verification.": "ਧੰਨਵਾਦ। ਤੁਹਾਡੀ ਖਰੀਦ ਦੀ ਤਸਦੀਕ ਬਾਕੀ ਹੈ।",
+  "Submission could not be confirmed. Please retry.": "ਭੇਜਣ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "Please try again in an hour.": "ਇੱਕ ਘੰਟੇ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "Reviews are temporarily unavailable.": "ਸਮੀਖਿਆਵਾਂ ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹਨ।"
+});

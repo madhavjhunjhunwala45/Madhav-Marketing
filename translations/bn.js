@@ -1633,3 +1633,12 @@ Object.assign(window.madhavTranslations.bn, {
   "5 star": "5 ★",
   "5 out of 5 stars": "5 / 5 ★"
 });
+
+Object.assign(window.madhavTranslations.bn, {
+  "Private order reference": "ব্যক্তিগত অর্ডার রেফারেন্স",
+  "Submit for verification": "যাচাইয়ের জন্য জমা দিন",
+  "Thank you. Your review is awaiting purchase verification.": "ধন্যবাদ। আপনার কেনাকাটা যাচাই করা হবে।",
+  "Submission could not be confirmed. Please retry.": "জমা দেওয়া নিশ্চিত করা যায়নি। আবার চেষ্টা করুন।",
+  "Please try again in an hour.": "এক ঘণ্টা পরে আবার চেষ্টা করুন।",
+  "Reviews are temporarily unavailable.": "মতামত আপাতত দেখা যাচ্ছে না।"
+});

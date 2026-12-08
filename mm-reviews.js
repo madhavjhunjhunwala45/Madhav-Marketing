@@ -11,10 +11,10 @@
     // Add approved entries here. Fields: id, product, rating, name, city, date, text, verified.
     // Ratings, distribution, count and JSON-LD are all derived from these same entries.
   ];
-  const phone = '919431655050';
+  let published = [];
   function approved(slug) {
     const seen = new Set();
-    return reviews.filter(r => {
+    return reviews.concat(published).filter(r => {
       if (!r || r.verified !== true || r.product !== slug || seen.has(r.id)) return false;
       if (!['id','name','city','text','date'].every(k => typeof r[k] === 'string' && r[k].trim())) return false;
       if (!Number.isInteger(r.rating) || r.rating < 1 || r.rating > 5 || !/^\d{4}-\d{2}-\d{2}$/.test(r.date)) return false;
@@ -97,7 +97,16 @@
     const {by,paint,select,rows} = view;
     by('actions').hidden = false;
     by('sortlabel').hidden = rows.length < 2;
-    select.addEventListener('change',paint);
+    let repaint = paint;
+    select.addEventListener('change',() => repaint());
+    fetch('/api/reviews?product=' + encodeURIComponent(slug)).then(async response => {
+      if (!response.ok) throw Error();
+      const data = await response.json();
+      if (!Array.isArray(data.reviews)) throw Error();
+      published = data.reviews;
+      const current = render(document,slug,canonical);
+      repaint = current.paint; by('sortlabel').hidden = current.rows.length < 2;
+    }).catch(() => { if (!rows.length) by('list').textContent = 'Reviews are temporarily unavailable.'; });
     const dialog = by('dialog'), form = by('form'), product = form.elements.product;
     for (const [value,name] of Object.entries(products)) product.add(new Option(name,value));
     product.value = slug;
@@ -107,25 +116,27 @@
       const r = dialog.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
     }});
-    const status = by('status'), manual = by('manual');
-    form.addEventListener('input',e => { e.target.setCustomValidity?.(''); status.textContent = ''; manual.hidden = true; manual.value = ''; });
-    form.addEventListener('submit',async e => {
-      e.preventDefault();
-      const data = new FormData(form);
-      for (const field of ['name','city','text']) if (!data.get(field).trim()) {
-        form.elements[field].setCustomValidity(window.MadhavI18n?.translate('Please enter some text.') || 'Please enter some text.');
-        form.elements[field].reportValidity(); return;
-      }
-      const msg = ['Customer review for Madhav Marketing Ayurveda','Product: '+products[data.get('product')],
-        'Rating: '+data.get('rating')+'/5','Name: '+data.get('name').trim(),'City: '+data.get('city').trim(),
-        'Review: '+data.get('text').trim(),'I agree to publication of these details after purchase verification.'].join('\n');
-      if (e.submitter?.value !== 'copy') {
-        window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
-        status.textContent = 'Press Send in WhatsApp to submit your review. You can also copy it below.';
-        return;
-      }
-      try { await navigator.clipboard.writeText(msg); status.textContent = 'Review copied. Paste it into your message to Madhav Marketing.'; }
-      catch { manual.hidden = false; manual.value = msg; manual.focus(); manual.select(); status.textContent = 'Select and copy the review below.'; }
+    const status = by('status'), submit = by('send');
+    let requestId;
+    form.addEventListener('input',() => { requestId = undefined; status.textContent = ''; });
+    form.addEventListener('submit',async event => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      const fields = Object.fromEntries(new FormData(form));
+      requestId ||= crypto.randomUUID();
+      const payload = {...fields,id:requestId,rating:Number(fields.rating),consent:form.elements.consent.checked};
+      const controls = Array.from(form.elements);
+      controls.forEach(control => {control.disabled = true;});
+      status.textContent = '';
+      try {
+        const response = await fetch('/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        if (response.status === 429) { status.textContent = 'Please try again in an hour.'; return; }
+        if (!response.ok || (await response.json()).status !== 'received') throw Error();
+        form.reset(); product.value = slug; requestId = undefined;
+        status.textContent = 'Thank you. Your review is awaiting purchase verification.';
+      } catch {
+        status.textContent = 'Submission could not be confirmed. Please retry.';
+      } finally { controls.forEach(control => {control.disabled = false;}); }
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();

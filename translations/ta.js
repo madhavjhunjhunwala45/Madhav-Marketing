@@ -1633,3 +1633,12 @@ Object.assign(window.madhavTranslations.ta, {
   "5 star": "5 ★",
   "5 out of 5 stars": "5 / 5 ★"
 });
+
+Object.assign(window.madhavTranslations.ta, {
+  "Private order reference": "தனிப்பட்ட ஆர்டர் எண்",
+  "Submit for verification": "சரிபார்ப்புக்கு அனுப்பவும்",
+  "Thank you. Your review is awaiting purchase verification.": "நன்றி. உங்கள் கொள்முதல் சரிபார்க்கப்பட உள்ளது.",
+  "Submission could not be confirmed. Please retry.": "சமர்ப்பிப்பை உறுதிசெய்ய முடியவில்லை. மீண்டும் முயலவும்.",
+  "Please try again in an hour.": "ஒரு மணி நேரத்திற்குப் பிறகு மீண்டும் முயலவும்.",
+  "Reviews are temporarily unavailable.": "கருத்துகள் தற்காலிகமாகக் கிடைக்கவில்லை."
+});
