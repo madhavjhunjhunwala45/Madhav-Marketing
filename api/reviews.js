@@ -5,9 +5,11 @@ const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
 const sign = data => createHmac('sha256', process.env.REVIEW_SECRET).update(data).digest('hex');
 const escape = text => String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const { neon } = require('@neondatabase/serverless');
+class SetupError extends Error {}
 function database() {
-  if (!process.env.DATABASE_URL) throw Error('DATABASE_URL missing');
-  return neon(process.env.DATABASE_URL);
+  if (!process.env.DATABASE_URL) throw new SetupError('DATABASE_URL missing');
+  const value = process.env.DATABASE_URL.trim().replace(/^DATABASE_URL=/,'').replace(/^(['"])(.*)\1$/,'$2');
+  try { return neon(value); } catch { throw new SetupError('DATABASE_URL format invalid; copy the PostgreSQL connection string from Neon'); }
 }
 function page(res,title,html='') {
   res.setHeader('Content-Type','text/html; charset=utf-8');
@@ -17,6 +19,7 @@ module.exports = async function handler(req,res) {
   res.setHeader('Cache-Control','private, no-store');
   res.setHeader('Referrer-Policy','no-referrer');
   res.setHeader('X-Robots-Tag','noindex, nofollow');
+  let stage = 'Neon database';
   try {
     const q=req.query || {};
     const sql = database();
@@ -54,7 +57,12 @@ module.exports = async function handler(req,res) {
     const named=data.showName===true;
     if(named && (typeof data.name!=='string' || !data.name.trim() || data.name.length>60)) return res.status(400).json({error:'Enter a display name'});
     const env=process.env;
-    if (!env.RESEND_API_KEY || !env.REVIEW_FROM || !env.REVIEW_TO || !env.REVIEW_ORIGIN || !(env.REVIEW_SECRET?.length>=32)) throw Error('configuration missing');
+    const missing = ['RESEND_API_KEY','REVIEW_FROM','REVIEW_TO','REVIEW_ORIGIN','REVIEW_SECRET'].filter(key => !env[key]?.trim());
+    if (missing.length) throw new SetupError('Missing Production settings: '+missing.join(', '));
+    if (env.REVIEW_SECRET.length < 32) throw new SetupError('REVIEW_SECRET needs at least 32 characters');
+    let origin;
+    try { origin=new URL(env.REVIEW_ORIGIN); } catch { throw new SetupError('REVIEW_ORIGIN must be a full HTTPS website URL'); }
+    if(origin.protocol!=='https:') throw new SetupError('REVIEW_ORIGIN must use HTTPS');
     const id=data.id;
     const publicFields={id,product:data.product,rating:data.rating,text:data.text.trim(),name:named?data.name.trim():'Anonymous'};
     const signature=sign(JSON.stringify(publicFields));
@@ -70,11 +78,22 @@ module.exports = async function handler(req,res) {
         const until=Number(saved.submitted)+month;
         const url=new URL('/api/reviews',env.REVIEW_ORIGIN);
         url.search=new URLSearchParams({manage:id,until:String(until),token:sign(id+':'+until)}).toString();
+        stage = 'Resend email request';
         const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'mm-review-'+id},body:JSON.stringify({from:env.REVIEW_FROM,to:[env.REVIEW_TO],subject:'Review awaiting approval: '+data.product,text:'A customer submitted a '+data.rating+'/5 review for '+data.product+'. Open the private link to read the review and approve or decline it.\n\n'+url.href})});
-        if(!response.ok) throw Error('notification unavailable');
+        if(!response.ok) {
+          const error=await response.json().catch(()=>({}));
+          const category=/^[a-z_]{2,60}$/.test(error?.name)?error.name:'request rejected';
+          throw new SetupError('Resend HTTP '+response.status+' '+category);
+        }
+        stage = 'Neon email acknowledgement';
         await sql`UPDATE public.mm_reviews SET notified=true WHERE id=${id}::uuid AND status='pending'`;
       }
     }
     return res.status(202).json({status:'received'});
-  }catch (err) {console.error('Reviews service:', ['DATABASE_URL missing','configuration missing','notification unavailable'].includes(err.message)?err.message:('database or connection error '+(/^[A-Z0-9]{5}$/.test(err.code)?err.code:'')));return res.status(503).json({error:'Temporarily unavailable'});}
+  } catch (err) {
+    const code = [err.code,err.cause?.code,err.sourceError?.cause?.code].find(x=>typeof x==='string' && /^[A-Z0-9_]{3,32}$/.test(x));
+    const detail = err instanceof SetupError ? err.message : stage+' failed'+(code?' ('+code+')':'');
+    console.error('Reviews service:', req.method, detail);
+    return res.status(503).json({error:'Temporarily unavailable'});
+  }
 };
