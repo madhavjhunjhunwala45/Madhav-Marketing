@@ -84,6 +84,7 @@ function render(template, query, kind, id, format) {
   const meta = search.metadata({ kind, id, product, ingredient });
   renderStoreDisplay({ document, products, store: storeConfig, selectedId: product && id, formatIndex: format || 0, json: search.json });
   search.apply(document, meta, products);
+  if (product) require('../mm-reviews.js').render(document, product.slug || id, meta.canonical);
   for (const link of document.querySelectorAll('a[href^="index.html"]')) {
     link.setAttribute('href', link.getAttribute('href').replace(/^index\.html(?=[?#]|$)/, './'));
   }
