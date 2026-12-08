@@ -15,8 +15,8 @@
   function approved(slug) {
     const seen = new Set();
     return reviews.concat(published).filter(r => {
-      if (!r || r.verified !== true || r.product !== slug || seen.has(r.id)) return false;
-      if (!['id','name','city','text','date'].every(k => typeof r[k] === 'string' && r[k].trim())) return false;
+      if (!r || (r.approved !== true && r.verified !== true) || r.product !== slug || seen.has(r.id)) return false;
+      if (!['id','name','text','date'].every(k => typeof r[k] === 'string' && r[k].trim())) return false;
       if (!Number.isInteger(r.rating) || r.rating < 1 || r.rating > 5 || !/^\d{4}-\d{2}-\d{2}$/.test(r.date)) return false;
       const date = new Date(r.date);
       if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0,10) !== r.date) return false;
@@ -38,7 +38,7 @@
     };
     const by = cls => root.querySelector('.mm-review-' + cls);
     by('average').textContent = rows.length ? (rows.reduce((sum,r) => sum + r.rating, 0) / rows.length).toFixed(1) : '—';
-    by('count').replaceChildren(doc.createTextNode(rows.length + ' '), el('span', '', rows.length === 1 ? 'verified review' : 'verified reviews'));
+    by('count').replaceChildren(doc.createTextNode(rows.length + ' '), el('span', '', rows.length === 1 ? 'review' : 'reviews'));
     const bars = by('bars');
     bars.replaceChildren();
     for (let i = 5; i >= 1; i--) {
@@ -62,12 +62,12 @@
         const date = el('time','',new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(r.date)));
         date.setAttribute('datetime',r.date);
         const meta = el('div','meta'); meta.append(el('span','',products[slug]),date);
-        card.append(stars,el('p','quote',r.text),el('strong','',r.name + ' · ' + r.city),meta);
+        card.append(stars,el('p','quote',r.text),el('strong','',r.city ? r.name + ' · ' + r.city : r.name),meta);
         card.querySelector('.mm-review-quote').setAttribute('data-no-translate','');
-        card.querySelector('strong').setAttribute('data-no-translate','');
+        if (r.name !== 'Anonymous') card.querySelector('strong').setAttribute('data-no-translate','');
         list.append(card);
       }
-      if (!rows.length) list.append(el('p','empty','No verified reviews yet. Share your experience with this product.'));
+      if (!rows.length) list.append(el('p','empty','Be the first to review this product.'));
     }
     paint();
     // Link the ratings to the existing Product entity by its canonical @id.
@@ -117,6 +117,16 @@
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
     }});
     const status = by('status'), submit = by('send');
+    function syncIdentity() {
+      const named = form.elements.showName.checked;
+      const input = form.elements.name;
+      input.closest('label').hidden = !named;
+      input.disabled = !named;
+      input.required = named;
+      if (!named) input.value = '';
+    }
+    form.elements.showName.addEventListener('change',syncIdentity);
+    syncIdentity();
     let requestId;
     form.addEventListener('input',() => { requestId = undefined; status.textContent = ''; });
     form.addEventListener('submit',async event => {
@@ -124,7 +134,7 @@
       if (submit.disabled) return;
       const fields = Object.fromEntries(new FormData(form));
       requestId ||= crypto.randomUUID();
-      const payload = {...fields,id:requestId,rating:Number(fields.rating),consent:form.elements.consent.checked};
+      const payload = {...fields,id:requestId,rating:Number(fields.rating),showName:form.elements.showName.checked};
       const controls = Array.from(form.elements);
       controls.forEach(control => {control.disabled = true;});
       status.textContent = '';
@@ -133,10 +143,10 @@
         if (response.status === 429) { status.textContent = 'Please try again in an hour.'; return; }
         if (!response.ok || (await response.json()).status !== 'received') throw Error();
         form.reset(); product.value = slug; requestId = undefined;
-        status.textContent = 'Thank you. Your review is awaiting purchase verification.';
+        status.textContent = 'Thank you. Your review is awaiting approval.';
       } catch {
         status.textContent = 'Submission could not be confirmed. Please retry.';
-      } finally { controls.forEach(control => {control.disabled = false;}); }
+      } finally { controls.forEach(control => {control.disabled = false;}); syncIdentity(); }
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();

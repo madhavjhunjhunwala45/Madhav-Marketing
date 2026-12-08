@@ -1642,3 +1642,15 @@ Object.assign(window.madhavTranslations.ta, {
   "Please try again in an hour.": "ஒரு மணி நேரத்திற்குப் பிறகு மீண்டும் முயலவும்.",
   "Reviews are temporarily unavailable.": "கருத்துகள் தற்காலிகமாகக் கிடைக்கவில்லை."
 });
+
+Object.assign(window.madhavTranslations.ta, {
+  "Show my name on this review": "இந்தக் கருத்தில் என் பெயரைக் காட்டவும்",
+  "If you leave this unchecked, your review will appear as Anonymous after approval.": "இதைத் தேர்வு செய்யாவிட்டால் ஒப்புதலுக்குப் பிறகு உங்கள் கருத்து பெயரின்றி வெளியாகும்.",
+  "Submit review": "கருத்தை அனுப்பவும்",
+  "Published reviews": "வெளியான கருத்துகள்",
+  "review": "கருத்து",
+  "reviews": "கருத்துகள்",
+  "Be the first to review this product.": "இந்தத் தயாரிப்பு குறித்து முதல் கருத்தை எழுதுங்கள்.",
+  "Thank you. Your review is awaiting approval.": "நன்றி. உங்கள் கருத்து ஒப்புதலுக்காகக் காத்திருக்கிறது.",
+  "Anonymous": "பெயரில்லா பயனர்"
+});

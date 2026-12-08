@@ -1642,3 +1642,15 @@ Object.assign(window.madhavTranslations.bn, {
   "Please try again in an hour.": "এক ঘণ্টা পরে আবার চেষ্টা করুন।",
   "Reviews are temporarily unavailable.": "মতামত আপাতত দেখা যাচ্ছে না।"
 });
+
+Object.assign(window.madhavTranslations.bn, {
+  "Show my name on this review": "এই মতামতে আমার নাম দেখান",
+  "If you leave this unchecked, your review will appear as Anonymous after approval.": "এটি না বাছলে অনুমোদনের পর আপনার মতামত বেনামে দেখা যাবে।",
+  "Submit review": "মতামত জমা দিন",
+  "Published reviews": "প্রকাশিত মতামত",
+  "review": "মতামত",
+  "reviews": "মতামত",
+  "Be the first to review this product.": "এই পণ্য নিয়ে প্রথম মতামত দিন।",
+  "Thank you. Your review is awaiting approval.": "ধন্যবাদ। আপনার মতামত অনুমোদনের অপেক্ষায় রয়েছে।",
+  "Anonymous": "বেনামী"
+});

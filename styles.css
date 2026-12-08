@@ -494,3 +494,33 @@ html:not([lang=en]) .herbal-showcase[data-mm-product="madhumeh-premium"] #spotli
 /* The complete index is collapsed by default; expanded links retain touch targets. */
 #ingredient-directory-index nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:4px 20px;margin-top:12px}
 #ingredient-directory-index nav a{display:flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+
+/* Shared surfaces and restrained motion for the catalogue, guides, cart and review form. */
+:root {
+  --paper:#faf8f2; --cream:#f1ecdf; --sage:#e7ece2;
+  --forest:#214b3c; --deep:#14372c; --ink:#243c31;
+  --muted:#506255; --gold:#795b2c; --line:#d4dbcd;
+}
+.product-card-media,.ingredient-card,.component-picture {border-radius:16px}
+.product-card-image,.ingredient-picture {border-radius:14px}
+.site-header {box-shadow:0 1px 0 rgb(32 64 48 / .08)}
+.mm-review-section.mm-review-section {
+  --mm-review-paper:#fbfaf5; --mm-review-ink:#214534; --mm-review-line:#d5ddce;
+  border-radius:20px;background:linear-gradient(125deg,#fffdf7,#f3f6ee);
+}
+.mm-review-section .mm-review-dialog {
+  border-radius:19px;box-shadow:0 20px 65px rgb(14 40 30 / .20);
+  border-color:#c7d1c0;padding:clamp(1rem,3vw,1.65rem);
+}
+.mm-review-note {font-size:.87rem;color:var(--muted);line-height:1.45}
+.mm-review-section .mm-review-send,.mm-review-section .mm-review-write {border-radius:12px}
+@media (prefers-reduced-motion:no-preference) {
+  .mm-review-dialog[open] {animation:mm-review-enter .18s ease-out}
+  @keyframes mm-review-enter {from {opacity:0;transform:translateY(5px)} to {opacity:1;transform:translateY(0)}}
+  .mm-review-section button,.button-primary,.button-outline {transition:transform .18s ease-out}
+  @media (hover:hover) and (pointer:fine) {
+    .mm-review-section button:enabled:hover,.button-primary:hover,.button-outline:hover {transform:translateY(-2px)}
+    .ingredient-card:focus-within,.ingredient-card:hover {outline:1px solid #95a68d;outline-offset:1px}
+  }
+  .mm-review-section button:enabled:active,.button-primary:active,.button-outline:active {transform:translateY(1px)}
+}

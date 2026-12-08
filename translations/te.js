@@ -1642,3 +1642,15 @@ Object.assign(window.madhavTranslations.te, {
   "Please try again in an hour.": "ఒక గంట తర్వాత మళ్లీ ప్రయత్నించండి.",
   "Reviews are temporarily unavailable.": "సమీక్షలు తాత్కాలికంగా అందుబాటులో లేవు."
 });
+
+Object.assign(window.madhavTranslations.te, {
+  "Show my name on this review": "ఈ సమీక్షపై నా పేరు చూపించండి",
+  "If you leave this unchecked, your review will appear as Anonymous after approval.": "దీన్ని ఎంచుకోకపోతే ఆమోదం తర్వాత మీ సమీక్ష అజ్ఞాతంగా కనిపిస్తుంది.",
+  "Submit review": "సమీక్షను పంపండి",
+  "Published reviews": "ప్రచురిత సమీక్షలు",
+  "review": "సమీక్ష",
+  "reviews": "సమీక్షలు",
+  "Be the first to review this product.": "ఈ ఉత్పత్తికి మొదటి సమీక్ష రాయండి.",
+  "Thank you. Your review is awaiting approval.": "ధన్యవాదాలు. మీ సమీక్ష ఆమోదం కోసం వేచి ఉంది.",
+  "Anonymous": "అజ్ఞాత వ్యక్తి"
+});

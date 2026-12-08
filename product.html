@@ -69,11 +69,11 @@
 <section class="mm-review-section" data-mm-reviews hidden aria-labelledby="mm-review-title">
   <h2 id="mm-review-title">Customer reviews</h2>
   <div class="mm-review-summary">
-    <div><div class="mm-review-score"><strong class="mm-review-average">—</strong> / 5</div><span class="mm-review-count">0 verified reviews</span></div>
+    <div><div class="mm-review-score"><strong class="mm-review-average">—</strong> / 5</div><span class="mm-review-count">0 reviews</span></div>
     <div class="mm-review-bars"></div>
     <div class="mm-review-actions" hidden><button type="button" class="mm-review-write">Write a review</button></div>
   </div>
-  <div class="mm-review-toolbar"><h3>Verified reviews</h3><label class="mm-review-sortlabel" hidden>Sort by <select class="mm-review-sort"><option value="recent">Most recent</option><option value="highest">Highest rated</option></select></label></div>
+  <div class="mm-review-toolbar"><h3>Published reviews</h3><label class="mm-review-sortlabel" hidden>Sort by <select class="mm-review-sort"><option value="recent">Most recent</option><option value="highest">Highest rated</option></select></label></div>
   <div class="mm-review-list"></div>
   <dialog class="mm-review-dialog" aria-labelledby="mm-review-form-title">
     <div class="mm-review-toolbar"><h3 id="mm-review-form-title">Write a review</h3><button class="mm-review-close" type="button" aria-label="Close review form">×</button></div>
@@ -86,11 +86,11 @@
 <label><input type="radio" name="rating" value="4" required><span aria-hidden="true">4 ★</span><span class="mm-review-sr">4 out of 5 stars</span></label>
 <label><input type="radio" name="rating" value="5" required><span aria-hidden="true">5 ★</span><span class="mm-review-sr">5 out of 5 stars</span></label>
       </div></fieldset>
-      <div class="mm-review-fields"><label>Display name<input name="name" maxlength="60" required autocomplete="nickname"></label><label>City<input name="city" maxlength="80" required autocomplete="address-level2"></label></div>
-      <label>Private order reference<input name="order" maxlength="100" required></label>
       <label>Your review<textarea name="text" maxlength="1200" rows="3" required></textarea></label>
-      <label class="mm-review-consent"><input name="consent" type="checkbox" required><span>I agree to have my display name, city and review published after my purchase is verified.</span></label>
-      <div class="mm-review-buttons"><button class="mm-review-send" type="submit">Submit for verification</button></div>
+      <label class="mm-review-consent"><input name="showName" type="checkbox" aria-controls="mm-review-identity"><span>Show my name on this review</span></label>
+      <label id="mm-review-identity" hidden>Display name<input name="name" maxlength="60" autocomplete="nickname" disabled></label>
+      <p class="mm-review-note">If you leave this unchecked, your review will appear as Anonymous after approval.</p>
+      <div class="mm-review-buttons"><button class="mm-review-send" type="submit">Submit review</button></div>
       <p class="mm-review-status" role="status"></p>
     </form>
   </dialog>

@@ -1642,3 +1642,15 @@ Object.assign(window.madhavTranslations.pa, {
   "Please try again in an hour.": "ਇੱਕ ਘੰਟੇ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "Reviews are temporarily unavailable.": "ਸਮੀਖਿਆਵਾਂ ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹਨ।"
 });
+
+Object.assign(window.madhavTranslations.pa, {
+  "Show my name on this review": "ਇਸ ਸਮੀਖਿਆ ਨਾਲ ਮੇਰਾ ਨਾਮ ਦਿਖਾਓ",
+  "If you leave this unchecked, your review will appear as Anonymous after approval.": "ਜੇ ਤੁਸੀਂ ਇਹ ਨਹੀਂ ਚੁਣਦੇ ਤਾਂ ਮਨਜ਼ੂਰੀ ਮਗਰੋਂ ਤੁਹਾਡੀ ਸਮੀਖਿਆ ਗੁਮਨਾਮ ਦਿਖੇਗੀ।",
+  "Submit review": "ਸਮੀਖਿਆ ਭੇਜੋ",
+  "Published reviews": "ਪ੍ਰਕਾਸ਼ਿਤ ਸਮੀਖਿਆਵਾਂ",
+  "review": "ਸਮੀਖਿਆ",
+  "reviews": "ਸਮੀਖਿਆਵਾਂ",
+  "Be the first to review this product.": "ਇਸ ਉਤਪਾਦ ਦੀ ਪਹਿਲੀ ਸਮੀਖਿਆ ਲਿਖੋ।",
+  "Thank you. Your review is awaiting approval.": "ਧੰਨਵਾਦ। ਤੁਹਾਡੀ ਸਮੀਖਿਆ ਮਨਜ਼ੂਰੀ ਦੀ ਉਡੀਕ ਵਿੱਚ ਹੈ।",
+  "Anonymous": "ਗੁਮਨਾਮ"
+});
