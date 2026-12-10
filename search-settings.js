@@ -74,7 +74,7 @@ window.madhavSearchSettings = {
     "description": "Daruhaldi · Indian barberry in Madhumeh Haran. Explore listed forms, pack quantities and matching Madhav Marketing products."
   },
   "brahmi": {
-    "description": "Brahmi in Madhumeh Haran BKR. Explore listed forms, pack quantities and matching Madhav Marketing products."
+    "description": "Madhumeh Haran BKR combines Brahmi with its metabolic-wellness ingredients, while Hriday Rakshak Yog pairs it with Arjuna and the other botanicals."
   },
   "shatavari": {
     "description": "Shatavari in Madhumeh Haran. Explore listed forms, pack quantities and matching Madhav Marketing products."

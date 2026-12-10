@@ -58,6 +58,12 @@
       title = ingredient.title + ' in Ayurvedic Formulations | ' + settings.businessName;
       const profile = settings.ingredients?.profiles && own(settings.ingredients.profiles, id) ? settings.ingredients.profiles[id] : {};
       description = profile.description || 'Explore ' + ingredient.title + ', its role in listed Madhav Marketing formulations, source identity, composition links and research references.';
+      if (id === 'brahmi') {
+        title = translate(ingredient.title) + ' (' + ingredient.latin + ') | ' + settings.businessName;
+      } else if (id === 'mahamash') {
+        title = translate(ingredient.title) + ' | ' + translate('Formulation role') + ' | ' + settings.businessName;
+        description = ingredient.paragraph;
+      }
       image = ingredient.photo?.remoteThumbnailUrl || ingredient.photo?.remoteUrl || image;
     } else if (kind === 'ingredients') {
       path = 'ingredients.html'; ({ title, description } = settings.ingredients);

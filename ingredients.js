@@ -169,6 +169,24 @@
     directoryIndex.hidden = Boolean(exact);
     const heading = document.querySelector('.ingredient-hero h1');
     if (heading) heading.textContent = exact ? guide[exact].title : 'Ayurvedic ingredient guide';
+    const intro = document.querySelector('.ingredient-hero-copy');
+    if (intro) {
+      const profileText = exact === 'brahmi' ? editorial.brahmi?.raw
+        : exact === 'mahamash' ? guide.mahamash.paragraph : '';
+      let lead = intro.querySelector('[data-profile-lead]');
+      if (profileText && !lead) {
+        lead = node('p', '');
+        lead.setAttribute('data-profile-lead', '');
+        intro.prepend(lead);
+      }
+      if (lead) {
+        lead.textContent = profileText || '';
+        lead.hidden = !profileText;
+      }
+      for (const paragraph of intro.querySelectorAll('p:not([data-profile-lead])')) {
+        paragraph.hidden = Boolean(profileText);
+      }
+    }
     const query = search.value.trim().normalize('NFKC').toLocaleLowerCase();
     const results = entries.filter(([id, item]) => exact ? id === exact : index.get(id).includes(query) && (filter === 'all' || (filter === 'featured' ? query || item.featured : item.group === filter)));
     const fragment = document.createDocumentFragment();
