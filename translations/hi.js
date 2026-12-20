@@ -1654,3 +1654,4 @@ Object.assign(window.madhavTranslations.hi, {
   "Thank you. Your review is awaiting approval.": "धन्यवाद। आपकी समीक्षा मंज़ूरी की प्रतीक्षा में है।",
   "Anonymous": "गुमनाम"
 });
+Object.assign(window.madhavTranslations["hi"], {"GMP-certified facility": "GMP-प्रमाणित इकाई में निर्मित", "Use these guides to understand product formats, read Ayurvedic composition labels clearly, and compare preparations across the range.": "उत्पाद के रूपों को समझने, आयुर्वेदिक संरचना लेबल को स्पष्ट रूप से पढ़ने और श्रृंखला के उत्पादों की तुलना करने के लिए इन गाइड का उपयोग करें।", "Add products to your cart to send an order enquiry by WhatsApp or email, order directly on Amazon from any product page, or call +91 94316 55050 for availability and retailer enquiries.": "WhatsApp या ईमेल द्वारा ऑर्डर पूछताछ भेजने के लिए उत्पादों को अपनी कार्ट में जोड़ें, किसी भी उत्पाद पेज से सीधे Amazon पर ऑर्डर करें, या उपलब्धता और रिटेलर पूछताछ के लिए +91 94316 55050 पर कॉल करें।"});

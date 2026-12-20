@@ -69,7 +69,7 @@ module.exports = function buildSeoPages({ root, settings, products, ingredients,
     const care = p.section('Directions and safety information'); const careStack = p.node('div', '', 'mm-seo-stack mm-seo-care-grid');
     for (const [id, product] of entries) { const a = p.node('article', '', 'mm-seo-care-card'); a.append(p.node('h3', product.title), p.node('p', product.benefits), p.node('p', product.application || product.directions)); a.append(p.node('p', product.precautions), p.link('Directions & care', 'product.html?product=' + (products[id].slug || id) + '#directions')); careStack.append(a); } care.append(careStack);
     const common = ['How should I use a product?', "Follow the current product label and your physician's directions. This catalogue provides product information and does not replace individual medical advice."];
-    const availability = ['How do I check availability?', 'Call +91 94316 55050 for product availability and retailer enquiries. This catalogue does not currently offer online checkout.'];
+    const availability = ['How do I check availability?', 'Add products to your cart to send an order enquiry by WhatsApp or email, order directly on Amazon from any product page, or call +91 94316 55050 for availability and retailer enquiries.'];
     const unique = group === 'metabolic' ? ['Are Madhumeh Haran and Madhumeh Haran BKR the same formulation?', 'No. Both are 200 g packs with amounts stated per gram. Madhumeh Haran BKR lists Basant kusumakar at 10 mg per gram; the Madhumeh Haran panel does not list this ingredient. Compare both full composition panels and follow the directions for your chosen product.']
       : group === 'digestion' ? ['What precaution is listed for Kabj Haran Granules?', products['kabi-haran'].precautions]
       : group === 'pain' ? ['Is Dard Haran Oil for external use?', products['dard-oil'].formats[1].directions]
@@ -96,7 +96,7 @@ module.exports = function buildSeoPages({ root, settings, products, ingredients,
     nav(p, p.section('Explore the Madhav range')); finish(p);
   }
   {
-    const p = page('ayurveda-guides.html', 'Use the product label and composition panel to compare the range. These guides explain the supplied information without adding new product claims.');
+    const p = page('ayurveda-guides.html', 'Use these guides to understand product formats, read Ayurvedic composition labels clearly, and compare preparations across the range.');
     const s = p.section('Read the product guides');
     const n = p.node('nav', '', 'mm-seo-stack');
     for (const file of ['reading-ayurvedic-composition.html', 'ayurvedic-product-formats.html']) n.append(p.link(capture(settings.pages[file].heading), file)); s.append(n);

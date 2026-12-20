@@ -283,10 +283,10 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--madhav-scroll-offset,100px)
 .mm-seo-footer .mm-seo-links a{font-size:.82rem}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  html body.mm-refined-page .product-card{translate:none!important;transition:transform 180ms ease!important}
- html body.mm-refined-page .product-card:hover{translate:none!important;transform:translateY(-3px)}
+ html body.mm-refined-page .product-card:hover{translate:none!important;transform:none}
  .mm-seo-ingredient-card,.mm-seo-nav-grid a,.mm-seo-enquiry-actions a{transition:transform 180ms ease!important}
- .mm-seo-ingredient-card:hover,.mm-seo-nav-grid a:hover{transform:translateY(-3px);border-color:var(--forest);box-shadow:0 9px 22px -18px var(--forest)}
- .mm-seo-enquiry-actions a:hover{transform:translateY(-2px)}
+ .mm-seo-ingredient-card:hover,.mm-seo-nav-grid a:hover{transform:none;border-color:var(--forest);box-shadow:none}
+ .mm-seo-enquiry-actions a:hover{transform:none}
  .mm-seo-nav-grid a::after{transition:transform 180ms ease}
  .mm-seo-nav-grid a:hover::after{transform:translate(2px,-2px)}
  .mm-formula-note>summary:hover::after,.mm-seo-faq-list>details>summary:hover::after{opacity:.7}
@@ -523,4 +523,70 @@ html:not([lang=en]) .herbal-showcase[data-mm-product="madhumeh-premium"] #spotli
     .ingredient-card:focus-within,.ingredient-card:hover {outline:1px solid #95a68d;outline-offset:1px}
   }
   .mm-review-section button:enabled:active,.button-primary:active,.button-outline:active {transform:translateY(1px)}
+}
+
+/* Madhav catalogue finish & calm interaction polish */
+:root {
+  --mm-studio: linear-gradient(145deg, #fffdf6 12%, #f6f4e9 62%, #ebefe3);
+  --mm-hairline: #ced6c6;
+  --mm-brass: #a08952;
+}
+.site-header {
+  border-bottom: 1px solid var(--mm-hairline);
+  box-shadow: 0 3px 14px -12px #26433055;
+}
+.hero-copy h1, .product-hero-copy h1, .section-head h2 {
+  text-wrap: balance;
+}
+.hero-intro, .product-hero-description {
+  max-inline-size: 59ch;
+  text-wrap: pretty;
+}
+.spotlight-arch, .product-gallery .gallery-stage,
+.product-card .product-card-image {
+  background: var(--mm-studio);
+  border-color: var(--mm-hairline);
+  box-shadow: inset 0 0 0 1px #ffffff65;
+}
+.product-card .product-card-image, .product-gallery .gallery-stage {
+  border-radius: clamp(12px, 1.3vw, 20px);
+}
+.product-card .pack-chip, .ingredient-picture figcaption {
+  border-radius: 6px;
+}
+.store-purchase-price {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.section-head .eyebrow {
+  border-inline-start: 2px solid var(--mm-brass);
+  padding-inline-start: .65rem;
+}
+.ingredient-card, .mm-review-section.mm-review-section {
+  border-color: var(--mm-hairline);
+}
+.mm-review-section.mm-review-section {
+  background: linear-gradient(145deg, #fffdf8, #f4f6ee);
+}
+.nav-call, .nav-call:hover, .nav-call:focus-visible,
+.button, .button:hover, .button:focus-visible,
+.store-primary, .store-primary:hover, .store-primary:focus-visible {
+  text-decoration: none;
+}
+.product-card:hover, .ingredient-card:hover {
+  transform: none;
+}
+.product-card:hover .product-card-image {
+  box-shadow: inset 0 0 0 1px #ffffff65;
+}
+.spotlight-controls button:focus-visible, .product-card a:focus-visible,
+.ingredient-card a:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .product-card h3 a:hover, .ingredient-card h3 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+  }
 }

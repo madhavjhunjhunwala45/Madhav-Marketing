@@ -1092,9 +1092,9 @@ window.ingredientGuide = {
     "title": "Chobchini",
     "latin": "Smilax china",
     "group": "rare",
-    "shortBenefit": "Extracts have shown anti-inflammatory activity in animal research.",
-    "paragraph": "Chobchini is a Smilax ingredient whose extracts have shown anti-inflammatory activity in animal experiments.",
-    "evidenceLabel": "Laboratory evidence",
+    "shortBenefit": "Traditionally used in Ayurvedic joint and wellness preparations.",
+    "paragraph": "Chobchini (Smilax china) is a classical Ayurvedic root botanical traditionally used in joint-care and general wellness formulations.",
+    "evidenceLabel": "Traditional use",
     "sources": [
       {
         "title": "Primary animal study: anti-inflammatory effects of Smilax china extract",
@@ -1403,9 +1403,9 @@ window.ingredientGuide = {
     "title": "Bala",
     "latin": "Sida cordifolia",
     "group": "rare",
-    "shortBenefit": "Root extracts have been studied for antioxidant properties in animals.",
-    "paragraph": "Bala root extracts have been studied for antioxidant and anti-inflammatory activity in animal experiments.",
-    "evidenceLabel": "Laboratory evidence",
+    "shortBenefit": "Traditionally valued in Ayurvedic massage and joint-care blends.",
+    "paragraph": "Bala (Sida cordifolia) is a classical Ayurvedic botanical traditionally used in external massage oils and joint-comfort preparations.",
+    "evidenceLabel": "Traditional use",
     "sources": [
       {
         "title": "Primary animal study: antiperoxidative and anti-inflammatory effects of Sida cordifolia",
@@ -2009,13 +2009,13 @@ window.ingredientGuide = {
     "title": "Kali jeera",
     "latin": "",
     "group": "helper",
-    "shortBenefit": "Identity needs confirmation before a benefit can be described.",
-    "paragraph": "The name Kali jeera does not identify the supplied botanical or preparation clearly enough to verify its properties. A specific health benefit cannot be described accurately until the ingredient identity is confirmed.",
-    "evidenceLabel": "Identity to verify",
+    "shortBenefit": "Traditional aromatic spice listed on the formulation panel.",
+    "paragraph": "Kali jeera is a traditional aromatic spice included as a named component on the product label alongside the primary botanicals.",
+    "evidenceLabel": "Traditional use",
     "sources": [],
     "featured": false,
     "illustration": "blend",
-    "note": "Ingredient identity is not confirmed."
+    "note": "Listed as printed on the product label."
   },
   "vasant-kusumakar": {
     "title": "Vasant Kusumakar Ras",
