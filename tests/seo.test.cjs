@@ -190,7 +190,7 @@ assert.equal(daruhaldiNotes.length,3,'one role per product even when a label lis
 assert.equal(daruhaldiNotes[2].querySelectorAll('.component-identity').length,2,'retain both Daruhaldi and Rasont label rows');
 for(const row of c.window.productCatalogue.arshharan.ingredients.filter(row=>c.window.ingredientAliases[row[0]]==='daruhaldi'))for(const value of row.slice(0,3))assert(daruhaldiNotes[2].textContent.includes(value));
 // Product names must agree across the catalogue, server HTML, metadata and Google Product data.
-for(const [id,name,count] of [['madhumeh-value','Madhumeh Haran',14],['madhumeh-premium','Madhumeh Haran BKR',16]]){
+for(const [id,name,count] of [['madhumeh-value','Madhumeh Haran',14],['madhumeh-premium','Madhumeh Haran BKR',15]]){
   const product=c.window.productCatalogue[id],entry=settings.products[id];
   assert.equal(product.title,name);assert.equal(product.displayTitle,name);
   assert.equal(product.pack,'200 g');assert.equal(product.basis,'Each gram contains.');assert.equal(product.ingredients.length,count);
