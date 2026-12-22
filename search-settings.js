@@ -284,7 +284,7 @@ window.madhavSearchSettings = {
       faqHeading: 'Questions about Madhumeh Haran BKR',
       faqs: [
         { id: 'use', question: 'What is Madhumeh Haran BKR?', answerSource: 'benefits' },
-        { id: 'composition', question: 'How much Basant kusumakar does Madhumeh Haran BKR contain?', answer: 'The composition lists Basant kusumakar at 10 mg per gram. It also lists Karela and Jamun at 250 mg each per gram. Read the complete 15-component panel for the full formula.' },
+        { id: 'composition', question: 'How much Basant kusumakar does Madhumeh Haran BKR contain?', answer: 'The composition lists Basant kusumakar at 10 mg per gram. It also lists Karela and Jamun at 250 mg each per gram. Read the complete 16-component panel for the full formula.' },
         { id: 'directions', question: 'How should I take Madhumeh Haran BKR?', answerSource: 'directions' }
       ]
     },

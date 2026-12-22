@@ -910,6 +910,12 @@ window.productCatalogue = {
         "A root botanical valued in traditional Indian formulations."
       ],
       [
+        "Shuddh Shilajit",
+        "Purified mineral resin",
+        "100 mg",
+        "A purified resinous mineral ingredient used in traditional preparations."
+      ],
+      [
         "Bel patra",
         "Aegle marmelos",
         "50 mg",
