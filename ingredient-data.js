@@ -3580,7 +3580,7 @@ window.mmIngredientEditorial = {
     "summary": true,
     "badge": "Memory & Wellbeing",
     "hook": "Brahmi is an Ayurvedic tonic herb valued for memory and mental wellbeing.",
-    "why": "Added to Madhumeh Haran BKR and Hriday Rakshak Yog for its traditional tonic role within each wider wellness recipe.",
+    "why": "Added to Hriday Rakshak Yog for its traditional tonic role alongside Arjuna and the other botanicals.",
     "essence": "Brahmi is an Ayurvedic tonic herb valued for memory and mental wellbeing.",
     "uses": [
       [
@@ -3593,12 +3593,8 @@ window.mmIngredientEditorial = {
       ]
     ],
     "raw": "Fresh herb, powder and standardised extracts differ. Brahmi is also a common name for different plants, so botanical identification matters.",
-    "absorption": "Madhumeh Haran BKR combines Brahmi with its metabolic-wellness ingredients, while Hriday Rakshak Yog pairs it with Arjuna and the other botanicals.",
+    "absorption": "Hriday Rakshak Yog pairs Brahmi with Arjuna bark, garlic, Ashwagandha and the other named botanicals.",
     "roles": {
-      "metabolic": [
-        "Added for traditional tonic support",
-        "Brahmi appears in Madhumeh Haran BKR alongside Jamun, Karela and the other ingredients. It is not listed in the Madhumeh Haran formula."
-      ],
       "hriday-rakshak": [
         "Added for the formula’s tonic dimension",
         "Brahmi, identified here as Bacopa monnieri, joins Arjuna and the other named botanicals in the oral recipe."

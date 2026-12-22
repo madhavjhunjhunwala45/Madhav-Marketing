@@ -910,19 +910,13 @@ window.productCatalogue = {
         "A root botanical valued in traditional Indian formulations."
       ],
       [
-        "Brahmi",
-        "As printed on the product label",
-        "75 mg",
-        ""
-      ],
-      [
         "Bel patra",
         "Aegle marmelos",
         "50 mg",
         "Leaves of the bael tree, a plant used in traditional Ayurveda."
       ],
       [
-        "Krishan jirak",
+        "Kali jeera",
         "As printed on the pack",
         "30 mg",
         "A spice-seed ingredient identified on the product label."
