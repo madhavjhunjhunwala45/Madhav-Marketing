@@ -1,0 +1,32 @@
+MADHAV MARKETING WEBSITE - 2-STEP GITHUB UPLOAD GUIDE
+=====================================================
+
+What this patch does:
+- Keeps your existing transparent front cutouts (`assets/cutouts/`), homepage
+  showcase cards, composition photos, side panels, and build tests 100% intact.
+- Adds 29 optimized 1200x1200 WebP infographic images inside `assets/products/`.
+- Updates `product-data.js` to append these infographic slides to all 8 product
+  galleries (`product.html?product=...`).
+
+Step 1: Upload the `products` image folder
+------------------------------------------
+1. Unzip this file on your computer.
+2. Open your repo on GitHub:
+   https://github.com/madhavjhunjhunwala45/Madhav-Marketing
+3. Open the `assets` folder.
+4. Click "Add file" -> "Upload files".
+5. Drag and drop the `products` folder (from inside `assets/`) onto the page.
+6. Type commit message: Add product gallery infographics
+7. Click "Commit changes".
+
+Step 2: Replace `product-data.js`
+---------------------------------
+1. Go back to the main (root) folder of your GitHub repo.
+2. Click "Add file" -> "Upload files".
+3. Drag and drop `product-data.js` from the unzipped folder.
+   (GitHub will replace the old `product-data.js` with this updated one.)
+4. Type commit message: Wire product gallery infographics in product-data.js
+5. Click "Commit changes".
+
+Done! Vercel will automatically run your build & tests and update
+https://www.madhavmarketingayurveda.in/ within about 1 minute.

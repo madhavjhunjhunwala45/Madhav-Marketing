@@ -106,6 +106,16 @@ window.productCatalogue = {
         "src": "assets/cutouts/dard-capsule-side-display.webp",
         "label": "Side panel",
         "original": "assets/cutouts/dard-capsule-side.webp"
+      },
+      {
+        "src": "assets/products/dard-haran-capsules/key-herbs.webp",
+        "label": "Key herbs & benefits",
+        "original": "assets/products/dard-haran-capsules/key-herbs.webp"
+      },
+      {
+        "src": "assets/products/dard-haran-capsules/dual-care-routine.webp",
+        "label": "Oil + capsules routine",
+        "original": "assets/products/dard-haran-capsules/dual-care-routine.webp"
       }
     ],
     "precautions": "Read the complete product label. Use under the guidance of a qualified physician. Keep out of reach of children.",
@@ -267,6 +277,21 @@ window.productCatalogue = {
       {
         "src": "assets/cutouts/dard-haran-oil-50ml.webp",
         "label": "Label detail"
+      },
+      {
+        "src": "assets/products/dard-haran-oil/target-areas.webp",
+        "label": "Target relief areas",
+        "original": "assets/products/dard-haran-oil/target-areas.webp"
+      },
+      {
+        "src": "assets/products/dard-haran-oil/sizes-comparison.webp",
+        "label": "50 ml vs 100 ml",
+        "original": "assets/products/dard-haran-oil/sizes-comparison.webp"
+      },
+      {
+        "src": "assets/products/dard-haran-oil/hindi-herbs.webp",
+        "label": "Hindi herbs guide",
+        "original": "assets/products/dard-haran-oil/hindi-herbs.webp"
       }
     ],
     "precautions": "Read the complete product label. Use under the guidance of a qualified physician. Keep out of reach of children.",
@@ -419,6 +444,21 @@ window.productCatalogue = {
           {
             "src": "assets/cutouts/dard-haran-oil-50ml.webp",
             "label": "Label detail"
+          },
+          {
+            "src": "assets/products/dard-haran-oil/target-areas.webp",
+            "label": "Target relief areas",
+            "original": "assets/products/dard-haran-oil/target-areas.webp"
+          },
+          {
+            "src": "assets/products/dard-haran-oil/sizes-comparison.webp",
+            "label": "50 ml vs 100 ml",
+            "original": "assets/products/dard-haran-oil/sizes-comparison.webp"
+          },
+          {
+            "src": "assets/products/dard-haran-oil/hindi-herbs.webp",
+            "label": "Hindi herbs guide",
+            "original": "assets/products/dard-haran-oil/hindi-herbs.webp"
           }
         ],
         "directions": "For external use only. Follow the directions on your product label."
@@ -570,6 +610,21 @@ window.productCatalogue = {
             "src": "assets/cutouts/dard-oil-100-panel-display.webp",
             "label": "Composition & directions",
             "original": "assets/cutouts/dard-oil-100-panel.webp"
+          },
+          {
+            "src": "assets/products/dard-haran-oil/target-areas.webp",
+            "label": "Target relief areas",
+            "original": "assets/products/dard-haran-oil/target-areas.webp"
+          },
+          {
+            "src": "assets/products/dard-haran-oil/sizes-comparison.webp",
+            "label": "50 ml vs 100 ml",
+            "original": "assets/products/dard-haran-oil/sizes-comparison.webp"
+          },
+          {
+            "src": "assets/products/dard-haran-oil/hindi-herbs.webp",
+            "label": "Hindi herbs guide",
+            "original": "assets/products/dard-haran-oil/hindi-herbs.webp"
           }
         ],
         "directions": "As printed on the supplied 100 ml label: take 3–5 ml and gently massage the affected area. For external use only."
@@ -710,6 +765,26 @@ window.productCatalogue = {
         "src": "assets/cutouts/kabi-side-display.webp",
         "label": "Side panel",
         "original": "assets/cutouts/kabi-side.webp"
+      },
+      {
+        "src": "assets/products/kabj-haran/herbs-benefits.webp",
+        "label": "Herbs & benefits",
+        "original": "assets/products/kabj-haran/herbs-benefits.webp"
+      },
+      {
+        "src": "assets/products/kabj-haran/bedtime-routine.webp",
+        "label": "Bedtime routine",
+        "original": "assets/products/kabj-haran/bedtime-routine.webp"
+      },
+      {
+        "src": "assets/products/kabj-haran/herbal-blend.webp",
+        "label": "Complete herbal blend",
+        "original": "assets/products/kabj-haran/herbal-blend.webp"
+      },
+      {
+        "src": "assets/products/kabj-haran/hindi-spotlight.webp",
+        "label": "Hindi guide",
+        "original": "assets/products/kabj-haran/hindi-spotlight.webp"
       }
     ],
     "precautions": "The supplied product label states: not recommended during pregnancy. Store in a cool, dry place. Keep out of reach of children.",
@@ -825,6 +900,26 @@ window.productCatalogue = {
         "src": "assets/cutouts/madhumeh-value-composition-display.webp",
         "label": "Composition",
         "original": "assets/cutouts/madhumeh-value-composition.webp"
+      },
+      {
+        "src": "assets/products/madhumeh-haran-plain/key-herbs.webp",
+        "label": "13+ herbs & dosage",
+        "original": "assets/products/madhumeh-haran-plain/key-herbs.webp"
+      },
+      {
+        "src": "assets/products/madhumeh-haran-plain/strength-vitality.webp",
+        "label": "Immunity & vitality",
+        "original": "assets/products/madhumeh-haran-plain/strength-vitality.webp"
+      },
+      {
+        "src": "assets/products/madhumeh-haran-plain/hindi-routine.webp",
+        "label": "Hindi routine",
+        "original": "assets/products/madhumeh-haran-plain/hindi-routine.webp"
+      },
+      {
+        "src": "assets/products/madhumeh-haran-plain/plain-vs-bkr.webp",
+        "label": "Plain vs BKR",
+        "original": "assets/products/madhumeh-haran-plain/plain-vs-bkr.webp"
       }
     ],
     "precautions": "Read the complete product label. Use under the guidance of a qualified physician. Keep out of reach of children.",
@@ -967,6 +1062,26 @@ window.productCatalogue = {
         "src": "assets/cutouts/madhumeh-premium-side-display.webp",
         "original": "assets/cutouts/madhumeh-premium-side.webp",
         "label": "Side panel"
+      },
+      {
+        "src": "assets/products/madhumeh-haran-bkr/key-herbs.webp",
+        "label": "13+ herbs & dosage",
+        "original": "assets/products/madhumeh-haran-bkr/key-herbs.webp"
+      },
+      {
+        "src": "assets/products/madhumeh-haran-bkr/strength-vitality.webp",
+        "label": "Immunity & vitality",
+        "original": "assets/products/madhumeh-haran-bkr/strength-vitality.webp"
+      },
+      {
+        "src": "assets/products/madhumeh-haran-bkr/hindi-spotlight.webp",
+        "label": "Hindi spotlight",
+        "original": "assets/products/madhumeh-haran-bkr/hindi-spotlight.webp"
+      },
+      {
+        "src": "assets/products/madhumeh-haran-bkr/plain-vs-bkr.webp",
+        "label": "Plain vs BKR",
+        "original": "assets/products/madhumeh-haran-bkr/plain-vs-bkr.webp"
       }
     ],
     "precautions": "Read the complete product label. Use under the guidance of a qualified physician. Keep out of reach of children.",
@@ -1079,6 +1194,26 @@ window.productCatalogue = {
         "src": "assets/cutouts/hriday-side-display.webp",
         "original": "assets/cutouts/hriday-side.webp",
         "label": "Side panel"
+      },
+      {
+        "src": "assets/products/hriday-rakshak-yog/heart-benefits.webp",
+        "label": "Heart benefits",
+        "original": "assets/products/hriday-rakshak-yog/heart-benefits.webp"
+      },
+      {
+        "src": "assets/products/hriday-rakshak-yog/key-ingredients.webp",
+        "label": "12 herbs & minerals",
+        "original": "assets/products/hriday-rakshak-yog/key-ingredients.webp"
+      },
+      {
+        "src": "assets/products/hriday-rakshak-yog/daily-routine.webp",
+        "label": "Daily routine",
+        "original": "assets/products/hriday-rakshak-yog/daily-routine.webp"
+      },
+      {
+        "src": "assets/products/hriday-rakshak-yog/hindi-spotlight.webp",
+        "label": "Hindi spotlight",
+        "original": "assets/products/hriday-rakshak-yog/hindi-spotlight.webp"
       }
     ],
     "precautions": "Read the complete product label. Use under the guidance of a qualified physician. Keep out of reach of children.",
@@ -1216,6 +1351,26 @@ window.productCatalogue = {
         "src": "assets/cutouts/arsh-syrup-photo-clean-display.webp",
         "label": "Pack & bottle photo",
         "original": "assets/cutouts/arsh-syrup-photo-clean.webp"
+      },
+      {
+        "src": "assets/products/arsh-harn-syrup/spotlight.webp",
+        "label": "Key benefits",
+        "original": "assets/products/arsh-harn-syrup/spotlight.webp"
+      },
+      {
+        "src": "assets/products/arsh-harn-syrup/comfort-care.webp",
+        "label": "Comfort & care",
+        "original": "assets/products/arsh-harn-syrup/comfort-care.webp"
+      },
+      {
+        "src": "assets/products/arsh-harn-syrup/daily-routine.webp",
+        "label": "Daily routine",
+        "original": "assets/products/arsh-harn-syrup/daily-routine.webp"
+      },
+      {
+        "src": "assets/products/arsh-harn-syrup/hindi-care.webp",
+        "label": "Hindi guide",
+        "original": "assets/products/arsh-harn-syrup/hindi-care.webp"
       }
     ],
     "precautions": "Store in a cool, dry and dark place. Protect from direct sunlight. Keep out of reach of children. Use as directed by a qualified physician.",
@@ -1406,6 +1561,26 @@ window.productCatalogue = {
         "src": "assets/cutouts/arsh-capsules-side-display.webp",
         "label": "Side panel",
         "original": "assets/cutouts/arsh-capsules-side.webp"
+      },
+      {
+        "src": "assets/products/arsh-harn-capsules/spotlight.webp",
+        "label": "Key benefits",
+        "original": "assets/products/arsh-harn-capsules/spotlight.webp"
+      },
+      {
+        "src": "assets/products/arsh-harn-capsules/everyday-ease.webp",
+        "label": "Everyday ease",
+        "original": "assets/products/arsh-harn-capsules/everyday-ease.webp"
+      },
+      {
+        "src": "assets/products/arsh-harn-capsules/hindi-spotlight.webp",
+        "label": "Hindi spotlight",
+        "original": "assets/products/arsh-harn-capsules/hindi-spotlight.webp"
+      },
+      {
+        "src": "assets/products/arsh-harn-capsules/hindi-care.webp",
+        "label": "Hindi guide",
+        "original": "assets/products/arsh-harn-capsules/hindi-care.webp"
       }
     ],
     "precautions": "Keep in a cool, dry place and out of reach of children. Use under the guidance of a qualified physician.",
