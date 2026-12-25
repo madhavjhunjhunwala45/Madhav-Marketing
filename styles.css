@@ -876,3 +876,110 @@ html, body {
     padding: 16px 18px;
   }
 }
+
+
+/* Madhav bold benefits card, GMP-certified badge & gallery/mobile polish */
+.mm-gmp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  margin-block: 4px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f8f1df 0%, #efe2c4 100%);
+  border: 1px solid #cbb480;
+  color: var(--deep, #0f2e24);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1.25;
+  box-shadow: 0 4px 12px -10px rgba(15, 46, 36, 0.35);
+}
+.mm-gmp-icon {
+  flex-shrink: 0;
+  color: var(--gold, #7d5a20);
+}
+.hero-foot {
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.hero-foot .mm-gmp-badge {
+  margin: 0;
+}
+/* Bold, high-contrast, attractive "Benefits & intended use" feature card */
+.product-benefits {
+  position: relative;
+  background: linear-gradient(145deg, #e5efe0 0%, #d8e6d0 100%);
+  border: 1px solid #b8ccb0;
+  border-inline-start: 4px solid var(--forest, #194335);
+  border-radius: 14px;
+  padding: 18px 22px;
+  box-shadow: 0 10px 26px -22px rgba(15, 46, 36, 0.38), inset 0 1px 0 rgba(255, 253, 246, 0.7);
+}
+.product-benefits h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--sans);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--forest, #194335);
+  margin: 0 0 8px;
+}
+.product-benefits h2::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mm-brass, #9b7a3d);
+  flex-shrink: 0;
+}
+.product-benefits p {
+  margin: 0;
+  color: var(--deep, #0f2e24);
+  font-size: clamp(1.03rem, 1.25vw, 1.13rem);
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: -.005em;
+}
+/* Prevent gallery arrows from overlapping wide product packs & smooth thumbnail strip */
+.product-gallery .gallery-stage {
+  padding-inline: 58px;
+}
+.gallery-thumbs {
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.gallery-thumb {
+  flex-shrink: 0;
+  scroll-snap-align: center;
+}
+.gallery-thumb[aria-pressed="true"] {
+  border-color: var(--forest, #194335);
+  box-shadow: 0 0 0 1px var(--forest, #194335);
+}
+/* Snappier rendering for below-the-fold product sections */
+.composition-section,
+.directions-section,
+.mm-review-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+@media (max-width: 767px) {
+  .product-gallery .gallery-stage {
+    padding-inline: 46px;
+  }
+  .product-benefits {
+    padding: 16px 16px;
+  }
+  .product-benefits p {
+    font-size: 1rem;
+  }
+  .mm-gmp-badge {
+    font-size: .74rem;
+    padding: 6px 12px;
+  }
+}
