@@ -19,14 +19,19 @@ module.exports = async function handler(req,res) {
   res.setHeader('Cache-Control','private, no-store');
   res.setHeader('Referrer-Policy','no-referrer');
   res.setHeader('X-Robots-Tag','noindex, nofollow');
+  res.setHeader('X-Content-Type-Options','nosniff');
+  res.setHeader('X-Frame-Options','DENY');
+  res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'");
   let stage = 'Neon database';
   try {
     const q=req.query || {};
     const sql = database();
     if (q.manage) {
       const id=q.manage, expires=q.until, token=q.token;
+      if (!process.env.REVIEW_SECRET || process.env.REVIEW_SECRET.length < 32) throw new SetupError('REVIEW_SECRET missing or too short');
+      const expected = uuid.test(id) && /^\d{10}$/.test(expires) ? sign(id+':'+expires) : '';
       if (!uuid.test(id) || !/^\d{10}$/.test(expires) || Number(expires)<Date.now()/1000 || !/^[a-f0-9]{64}$/.test(token) ||
-          !timingSafeEqual(Buffer.from(token),Buffer.from(sign(id+':'+expires)))) return res.status(403).send('Invalid or expired approval link.');
+          expected.length !== token.length || !timingSafeEqual(Buffer.from(token),Buffer.from(expected))) return res.status(403).send('Invalid or expired approval link.');
       const [row]=await sql`SELECT status,product,rating,name,body AS text FROM public.mm_reviews WHERE id=${id}::uuid`;
       if (!row) return res.status(410).send('This review has expired.');
       if (row.status!=='pending') return page(res,'Review already '+row.status);

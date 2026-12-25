@@ -76,7 +76,7 @@
     photo.setAttribute('tabindex', '0');
     photo.setAttribute('aria-haspopup', 'dialog');
     photo.setAttribute('aria-label', 'Enlarge product image');
-    photo.addEventListener('click', () => enlarge.click());
+    photo.addEventListener('click', () => { if (photo.closest('.gallery-stage')?.dataset.mmSwiped === '1') return; enlarge.click(); });
     photo.addEventListener('keydown', event => {
       if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); enlarge.click(); }
     });

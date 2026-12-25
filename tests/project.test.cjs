@@ -8,7 +8,7 @@ const assets=new Set();for(const p of Object.values(products)){
  for(const f of p.formats||[p]){assert(f.ingredients.length);for(const g of f.gallery||[]){assets.add(g.src);if(g.original)assets.add(g.original);}}
  for(const g of p.gallery||[]){assets.add(g.src);if(g.original)assets.add(g.original);}
 }
-for(const file of assets){assert(file.startsWith('assets/cutouts/')||file.startsWith('assets/products/'),file);assert(fs.statSync(path.join(root,file)).size>0,file);}
+for(const file of assets){assert(file.startsWith('assets/cutouts/'),file);assert(fs.statSync(path.join(root,file)).size>0,file);}
 const d=c.window.madhavTranslations;assert.deepEqual(Object.keys(d).sort(),['bn','gu','hi','mr','pa','ta','te']);const keys=Object.keys(d.hi).sort();for(const locale of Object.keys(d))assert.deepEqual(Object.keys(d[locale]).sort(),keys,locale);
 for(const [id,item] of Object.entries(c.window.ingredientGuide)){
  if(!item.guideHidden)for(const locale of Object.keys(d))for(const field of ['shortBenefit','paragraph','evidenceLabel'])assert(d[locale][item[field]],locale+' '+id+' '+field);
