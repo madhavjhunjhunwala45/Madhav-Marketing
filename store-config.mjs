@@ -3,8 +3,8 @@
 // Temporary checkout prepares a WhatsApp or email cart enquiry; no payments are collected.
 export const storeConfig = {
   currency: 'INR',
-  checkout: {status: 'enquiry', whatsappNumber: '+919431655050'},
-  delivery: {status: 'pending'},
+  checkout: {status: 'direct', whatsappNumber: '+919431655050'},
+  delivery: {status: 'active', flatRate: 100, freeAbove: 1000},
   priceSource: 'Regular listing prices in supplied Amazon screenshots, 17 October 2026; excludes coupons. Arshharan Capsules MRP and selling price confirmed by the brand as INR 225 on 17 November 2026.',
   products: [
     {sku:'dard-capsule',productId:'dard-capsule',mrp:null,unitPrice:225,amazonUrl:'https://amzn.in/d/06AFeap8'},

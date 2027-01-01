@@ -1,32 +1,24 @@
-MADHAV MARKETING — GITHUB & GOOGLE MERCHANT CENTER UPLOAD GUIDE
+MADHAV MARKETING — DIRECT CHECKOUT & RETURN POLICY UPLOAD GUIDE
 ================================================================
 
-1. UPLOAD BOTH FILES TO THE ROOT OF YOUR GITHUB REPO
-   Repository: github.com/madhavjhunjhunwala45/Madhav-Marketing
-   Place right next to index.html and cart.html:
-     - return-policy.html
-     - checkout.html
+UPLOAD ALL 5 FILES TO THE ROOT OF YOUR GITHUB REPO
+(github.com/madhavjhunjhunwala45/Madhav-Marketing — replace existing files):
+  1. return-policy.html   (new — Google Merchant Center return & shipping policy)
+  2. checkout.html        (new — direct checkout page with Formspree + COD/UPI + WhatsApp fallback)
+  3. cart.html            (updated — cache-busted shop.js + Return Policy & Checkout footer links)
+  4. shop.js              (updated — live ₹100 / FREE ₹1,000+ delivery, Total row & Proceed to Checkout button)
+  5. store-config.mjs     (updated — switches checkout status to 'direct' and delivery rate to active)
 
-2. ADD THESE LINKS TO YOUR FOOTER (index.html, cart.html, product.html)
-   <a href="return-policy.html">Return &amp; Refund Policy</a>
-   <a href="checkout.html">Checkout</a>
+WHAT CUSTOMERS SEE ON cart.html:
+  - Product subtotal
+  - Delivery: ₹100.00 (below ₹1,000) or FREE (₹1,000+)
+  - Total Payable
+  - "Proceed to Checkout" button -> opens checkout.html
+  - Direct link to Return, Replacement & Refund Policy
 
-3. LINK cart.html TO checkout.html
-   Add a primary button inside cart.html linking to:
-     <a class="store-primary" href="checkout.html">Proceed to Checkout</a>
+GOOGLE MERCHANT CENTER URL:
+  https://madhavmarketingayurveda.in/return-policy.html
 
-4. PASTE THIS URL INTO GOOGLE MERCHANT CENTER
-   Return Policy URL:
-     https://madhavmarketingayurveda.in/return-policy.html
-
-   Shipping Settings in Google Merchant Center (must match page):
-     - Flat rate: ₹100 for orders below ₹1,000
-     - Free shipping: ₹0 for orders ₹1,000 and above
-     - Handling time: 1–2 business days
-     - Transit time: 3–7 business days
-
-5. RETURN POLICY DETAILS INCLUDED (matches Schema.org JSON-LD):
-   - No returns unless item is damaged, defective, wrong, expired, or missing
-   - Reporting window: within 48 hours of delivery (free return/replacement)
-   - Refunds: initiated within 3–5 business days (bank credit 5–7 business days)
-   - Customer support hours: Mon–Sat, 12:00 PM – 7:00 PM IST
+MATCHING SHIPPING RULE:
+  - Flat rate: ₹100 for orders below ₹1,000
+  - Free delivery: ₹0 for orders ₹1,000 and above
