@@ -7,8 +7,8 @@
 
   var CATALOG = [
     { sku: 'dard-capsule', name: 'Dard Haran Capsules', pack: '30 Capsules', price: 225 },
-    { sku: 'dard-oil-50', name: 'Dard Haran Oil', pack: '50 ml', price: 120 },
-    { sku: 'dard-oil-100', name: 'Dard Haran Oil', pack: '100 ml', price: 220 },
+    { sku: 'dard-oil-50', name: 'Dard Haran Oil', pack: '50 ml', price: 125 },
+    { sku: 'dard-oil-100', name: 'Dard Haran Oil', pack: '100 ml', price: 225 },
     { sku: 'kabj-haran', name: 'Kabj Haran Granules', pack: '100 g', price: 105 },
     { sku: 'madhumeh-haran', name: 'Madhumeh Haran', pack: '200 g', price: 298 },
     { sku: 'madhumeh-haran-bkr', name: 'Madhumeh Haran BKR', pack: '200 g', price: 775 },

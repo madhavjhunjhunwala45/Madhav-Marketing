@@ -7,8 +7,8 @@ const FREE_DELIVERY_MIN_PAISE = 100000; // ₹1,000 threshold for free delivery
 // Server-side price map (paise) synced with store-config.mjs to prevent client price tampering
 const PRODUCT_PRICES_PAISE = {
   'dard-capsule': 22500,
-  'dard-oil-50': 12000,
-  'dard-oil-100': 22000,
+  'dard-oil-50': 12500,
+  'dard-oil-100': 22500,
   'kabj-haran': 10500,
   'madhumeh-haran': 29800,
   'madhumeh-haran-bkr': 77500,

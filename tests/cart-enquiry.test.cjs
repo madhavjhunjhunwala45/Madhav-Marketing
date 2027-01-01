@@ -114,7 +114,7 @@ async function main(){
  check('direct checkout applies ₹100 flat delivery below ₹1,000 and links to return policy',()=>{
   const summaryText=view.document.querySelector('.cart-order-summary').textContent;
   assert(summaryText.includes('100.00'),'delivery below 1000 is ₹100');
-  assert(summaryText.includes('220.00'),'total is 120 + 100 = 220');
+  assert(summaryText.includes('225.00'),'total is 125 + 100 = 225');
   assert(view.document.querySelector('a[href="checkout.html"]'),'direct checkout button exists');
   assert(view.document.querySelector('a[href="return-policy.html"]'),'return policy link exists');
  });

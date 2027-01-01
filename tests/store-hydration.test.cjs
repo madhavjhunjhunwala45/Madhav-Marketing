@@ -44,7 +44,7 @@ for (const built of [false, true]) {
   const oil = mount('_search/product-dard-oil.html', 'product.html?product=dard-oil', 'en', built);
   const options = [...oil.document.querySelectorAll('#format-options button')];
   options.forEach((button, i) => button.setAttribute('aria-pressed', String(i === 1))); options[1].click();
-  assert.equal(oil.document.querySelector('.store-product-price').textContent, '₹220.00');
+  assert.equal(oil.document.querySelector('.store-product-price').textContent, '₹225.00');
   oil.document.querySelector('.store-product-buy').click();
   assert.equal(oil.stored[0].sku, 'dard-oil-100'); assert.equal(oil.stored[0].quantity, 1); cases += 2;
 }
