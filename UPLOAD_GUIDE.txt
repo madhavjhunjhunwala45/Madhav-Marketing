@@ -26,7 +26,7 @@ MADHAV MARKETING — GITHUB & GOOGLE MERCHANT CENTER UPLOAD GUIDE
      - Transit time: 3–7 business days
 
 5. RETURN POLICY DETAILS INCLUDED (matches Schema.org JSON-LD):
-   - Unopened & unused items: 7 days from delivery (customer pays return shipping)
-   - Damaged / leaking / wrong / expired / missing: report within 48 hours (free return/replacement)
-   - Restocking fee: ₹0
+   - No returns unless item is damaged, defective, wrong, expired, or missing
+   - Reporting window: within 48 hours of delivery (free return/replacement)
    - Refunds: initiated within 3–5 business days (bank credit 5–7 business days)
+   - Customer support hours: Mon–Sat, 12:00 PM – 7:00 PM IST
