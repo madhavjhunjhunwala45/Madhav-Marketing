@@ -1,34 +1,24 @@
-MADHAV MARKETING — RAZORPAY + DIRECT CHECKOUT + RETURN POLICY GUIDE
-==================================================================
+MADHAV MARKETING — ALL-IN-ONE DEPLOYMENT CHECKLIST
+==================================================
+Upload & replace these 11 files in github.com/madhavjhunjhunwala45/Madhav-Marketing:
 
-1. UPLOAD THESE FILES TO YOUR GITHUB REPO
-   (github.com/madhavjhunjhunwala45/Madhav-Marketing):
-     - api/create-order.js   (new serverless endpoint)
-     - api/verify-payment.js (new HMAC-SHA256 verification endpoint)
-     - checkout.html         (Razorpay Standard Checkout + COD + Formspree)
-     - cart.html             (Direct Checkout link + Return Policy footer link)
-     - shop.js               (Live ₹100 / FREE ₹1,000+ delivery + Total + Proceed to Checkout)
-     - store-config.mjs      (checkout.status = 'direct', delivery active)
-     - return-policy.html    (Final Google Merchant Center policy)
-     - package.json          (adds "razorpay" SDK dependency)
-     - .gitignore            (protects .env and node_modules)
-     - .env.example          (template — NEVER commit real .env to GitHub)
+  1. api/create-order.js         (Razorpay order creation + server-side ₹100 / FREE delivery pricing)
+  2. api/verify-payment.js       (HMAC-SHA256 payment signature verification)
+  3. checkout.html               (Direct checkout: Razorpay Standard Checkout + COD + Formspree)
+  4. cart.html                   (Direct checkout link + Return Policy & Checkout footer links)
+  5. shop.js                     (Live ₹100 / FREE delivery, Total row, Proceed to Checkout button)
+  6. store-config.mjs            (checkout.status = 'direct', delivery.status = 'active')
+  7. return-policy.html          (Final edited policy: damaged/defective/wrong/expired/missing only, 12 PM–7 PM IST)
+  8. tests/cart-enquiry.test.cjs (Updated so Vercel `npm test` passes)
+  9. package.json                (Adds `razorpay` dependency)
+ 10. .gitignore                  (Blocks .env, node_modules/, .vercel/)
+ 11. .env.example                (Template — never commit real .env to GitHub)
 
-2. SET ENVIRONMENT VARIABLES IN VERCEL (REQUIRED!)
-   Vercel Dashboard -> Your Project -> Settings -> Environment Variables:
-     - RAZORPAY_KEY_ID     = your Razorpay Key ID (rzp_test_... / rzp_live_...)
-     - RAZORPAY_KEY_SECRET = your Razorpay Key Secret (server-side ONLY)
-   Then redeploy Vercel so api/create-order.js and api/verify-payment.js pick them up.
-
-3. LOCAL TESTING (Optional)
-   Create a local .env file (git-ignored) matching .env.example, then run:
-     npm install
-     vercel dev
-   Open http://localhost:3000/cart.html -> add a product -> Proceed to Checkout ->
-   choose "UPI / Cards / Netbanking (Razorpay)" -> complete test payment using
-   Razorpay test mode card/UPI.
-
-4. SECURITY NOTE
-   Because RAZORPAY_KEY_SECRET was shared in chat, regenerate your Razorpay test
-   secret (and use fresh live keys when switching to live mode) inside:
-   Razorpay Dashboard -> Settings -> API Keys.
+AFTER UPLOADING:
+  1. Vercel Dashboard -> Project Settings -> Environment Variables:
+       RAZORPAY_KEY_ID     = your Razorpay Key ID
+       RAZORPAY_KEY_SECRET = your Razorpay Key Secret
+  2. Redeploy on Vercel.
+  3. Google Merchant Center Return Policy URL:
+       https://madhavmarketingayurveda.in/return-policy.html
+     Matching shipping rule: ₹100 below ₹1,000 | FREE at ₹1,000+

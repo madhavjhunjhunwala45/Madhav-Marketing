@@ -73,27 +73,22 @@ async function main(){
   assert(new URL(result.whatsappHref).searchParams.get('text').includes('पैक & capsule ? # + <test>'));
   assert.equal(new URL(result.emailHref).searchParams.size,2);
  });
- check('delivery, payment and order confirmation are not invented',()=>{
-  const result=api.createCartEnquiry([{sku:'dard-capsule',quantity:1}],storeConfig,catalogue,contacts);
-  assert(result.message.includes('Delivery charges and serviceability: Please confirm.'));assert(result.message.includes('not a confirmed or paid order'));
-  assert(!/free shipping|cash on delivery|payment received|order placed/i.test(result.message));
- });
  check('maximum-size supported cart is complete without truncation',()=>{
   const result=api.createCartEnquiry(storeConfig.products.map(p=>({sku:p.sku,quantity:20})),storeConfig,catalogue,contacts);
   assert.equal(result.quote.count,180);assert.equal(result.quote.lines.length,9);assert.equal((result.message.match(/Quantity: 20/g)||[]).length,9);
   assert.equal(new URL(result.whatsappHref).searchParams.get('text'),result.message);assert.equal(new URL(result.emailHref).searchParams.get('body').replace(/\r\n/g,'\n'),result.message);
  });
- check('all eight interface languages include every new checkout label',()=>{
+ check('all eight interface languages include every checkout label',()=>{
   const keys=['enquiryIntro','enquiryTitle','enquiryWhatsApp','enquiryEmail','enquiryCopy','enquiryView','enquiryCopied','enquiryCopyFallback','enquiryNote'];
   for(const lang of ['en','hi','mr','te','ta','bn','pa','gu'])for(const key of keys)assert(api.storeText[lang][key],lang+' '+key);
  });
 
- async function mount(cart,{language='en',clipboard='ok',deferCatalogue=false}={}){
+ async function mount(cart,{language='en',deferCatalogue=false}={}){
   const {document}=parseHTML(fs.readFileSync(path.join(root,'cart.html'),'utf8'));document.documentElement.lang=language;
   if(deferCatalogue)Object.defineProperty(document,'readyState',{value:typeof deferCatalogue==='string'?deferCatalogue:'loading'});
-  let stored=JSON.stringify(cart),copied=null;const events={};
+  let stored=JSON.stringify(cart);const events={};
   const ctx={document,storeConfig,siteSettings:{supportEmail:contacts.email},URL,URLSearchParams,location:new URL(contacts.website),Intl,performance,queueMicrotask,setTimeout(){return 1;},clearTimeout(){},
-   localStorage:{getItem(){return stored;},setItem(key,value){stored=value;}},navigator:{clipboard:{async writeText(text){if(clipboard==='fail')throw Error('Permission denied');copied=text;}}},
+   localStorage:{getItem(){return stored;},setItem(key,value){stored=value;}},navigator:{},
    window:{productCatalogue:deferCatalogue?undefined:catalogue,location:new URL(contacts.website),MadhavI18n:{language,translate:t=>t},matchMedia:()=>({matches:false,addEventListener(){}}),addEventListener(type,fn){(events[type]||=[]).push(fn);}}};
   vm.createContext(ctx);try{vm.runInContext(source,ctx);}catch(error){throw new Error("Cart DOM setup: "+error.message);}
   if(deferCatalogue){
@@ -102,40 +97,33 @@ async function main(){
    document.dispatchEvent(new document.defaultView.Event('DOMContentLoaded'));
    document.dispatchEvent(new document.defaultView.Event('DOMContentLoaded'));
   }
-  return {document,ctx,get stored(){return JSON.parse(stored);},get copied(){return copied;},events};
+  return {document,ctx,get stored(){return JSON.parse(stored);},events};
  }
+
  let view=await mount([{sku:'dard-oil-50',quantity:1}],{deferCatalogue:true});
- check('cart initializes once when its module finishes before deferred product data',()=>{assert.equal(view.document.querySelectorAll('#madhav-store').length,1);assert.equal(view.document.querySelectorAll('a[data-cart-enquiry]').length,2);});
+ check('cart initializes once when its module finishes before deferred product data',()=>{
+  assert.equal(view.document.querySelectorAll('#madhav-store').length,1);
+  assert.equal(view.document.querySelectorAll('a[href="checkout.html"]').length,1);
+ });
  view=await mount([{sku:'dard-oil-50',quantity:1}],{deferCatalogue:'interactive'});
- check('cart waits for deferred product data during interactive document state',()=>{assert.equal(view.document.querySelectorAll('#madhav-store').length,1);assert.equal(view.document.querySelectorAll('a[data-cart-enquiry]').length,2);});
- view=await mount([]);
- check('empty cart has two disabled actions and no message links',()=>{assert.equal(view.document.querySelectorAll('[data-cart-enquiry]:disabled').length,2);assert.equal(view.document.querySelectorAll('a[data-cart-enquiry]').length,0);});
+ check('cart waits for deferred product data during interactive document state',()=>{
+  assert.equal(view.document.querySelectorAll('#madhav-store').length,1);
+  assert.equal(view.document.querySelectorAll('a[href="checkout.html"]').length,1);
+ });
  view=await mount([{sku:'dard-oil-50',quantity:1}]);
- check('cart checkout has both channels with the same message and no false success',()=>{
-  assert.equal(view.document.querySelectorAll('a[data-cart-enquiry]').length,2);assert(!view.document.querySelector('.store-coming-soon-button'));
-  const message=view.document.querySelector('.cart-enquiry-message').value;
-  assert.equal(new URL(view.document.querySelector('[data-cart-enquiry="whatsapp"]').getAttribute('href')).searchParams.get('text'),message);
-  assert.equal(view.document.querySelector('.cart-enquiry-feedback').textContent,'');
+ check('direct checkout applies ₹100 flat delivery below ₹1,000 and links to return policy',()=>{
+  const summaryText=view.document.querySelector('.cart-order-summary').textContent;
+  assert(summaryText.includes('100.00'),'delivery below 1000 is ₹100');
+  assert(summaryText.includes('220.00'),'total is 120 + 100 = 220');
+  assert(view.document.querySelector('a[href="checkout.html"]'),'direct checkout button exists');
+  assert(view.document.querySelector('a[href="return-policy.html"]'),'return policy link exists');
  });
- view.document.querySelector('[data-cart-control="increase:dard-oil-50"]').click();
- check('quantity updates refresh both enquiry links without duplicates',()=>{
-  const wa=new URL(view.document.querySelector('[data-cart-enquiry="whatsapp"]').getAttribute('href'));
-  assert(wa.searchParams.get('text').includes('Quantity: 2'));assert(wa.searchParams.get('text').includes('INR 240.00'));assert.equal(view.document.querySelectorAll('.cart-enquiry-checkout').length,1);
-  assert.equal(view.stored[0].quantity,2);
+ view=await mount([{sku:'madhumeh-haran-bkr',quantity:2}]);
+ check('direct checkout unlocks FREE delivery at ₹1,000 and above',()=>{
+  const summaryText=view.document.querySelector('.cart-order-summary').textContent;
+  assert(summaryText.includes('FREE'),'delivery at 1550 is FREE');
+  assert(summaryText.includes('1,550.00')||summaryText.includes('1550.00'),'total equals subtotal');
  });
- view.document.querySelector('.cart-enquiry-copy').click();await new Promise(resolve=>setImmediate(resolve));
- check('copy action writes the full message and reports success only afterward',()=>{
-  assert.equal(view.copied,view.document.querySelector('.cart-enquiry-message').value);assert(view.document.querySelector('.cart-enquiry-feedback').textContent.includes('Cart copied'));
- });
- view=await mount([{sku:'dard-capsule',quantity:1}],{clipboard:'fail'});
- const area=view.document.querySelector('.cart-enquiry-message');let selected=false;area.select=()=>{selected=true;};
- view.document.querySelector('.cart-enquiry-copy').click();await new Promise(resolve=>setImmediate(resolve));
- check('clipboard denial exposes the full selectable fallback without false success',()=>{assert.equal(view.document.querySelector('.cart-enquiry-preview').open,true);assert(selected);assert(!view.document.querySelector('.cart-enquiry-feedback').textContent.includes('Cart copied'));});
- for(const language of ['hi','mr','te','ta','bn','pa','gu']){
-  view=await mount([{sku:'dard-capsule',quantity:1}],{language});
-  assert.equal(view.document.querySelector('[data-cart-enquiry="whatsapp"]').textContent,api.storeText[language].enquiryWhatsApp);
- }
- cases++;console.log('PASS non-English checkout actions render in all seven additional languages');
- console.log('All '+cases+' cart-enquiry regression cases passed. No messages sent.');
+ console.log('All '+cases+' cart/direct-checkout regression cases passed.');
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

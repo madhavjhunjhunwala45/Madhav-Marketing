@@ -1,0 +1,10 @@
+# Environment variables (NEVER commit secrets)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Dependencies & build output
+node_modules/
+.vercel/
+.DS_Store
