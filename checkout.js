@@ -194,7 +194,7 @@
     var city = document.getElementById('co-city').value.trim();
     var state = document.getElementById('co-state').value.trim();
     var pincode = document.getElementById('co-pincode').value.replace(/\D/g, '');
-    var payment = (form.querySelector('input[name="payment"]:checked') || {}).value || 'Cash on Delivery (COD)';
+    var payment = (form.querySelector('input[name="payment"]:checked') || {}).value || 'Online Payment (Razorpay)';
     var notes = document.getElementById('co-notes').value.trim();
     var agreed = document.getElementById('co-agree').checked;
 
@@ -232,7 +232,7 @@
 
     function resetButton() {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Place Order';
+      submitBtn.textContent = 'Pay & Place Order';
     }
 
     function finalizeOrder(extraPaymentInfo, isPaidOnline) {
@@ -298,14 +298,12 @@
     }
 
     if (payment.indexOf('Razorpay') === -1) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Placing Order...';
-      finalizeOrder('', false);
+      showError('Cash on Delivery is currently unavailable. Please pay online via Razorpay.');
       return;
     }
 
     if (typeof window.Razorpay !== 'function') {
-      showError('Razorpay checkout script could not load. Please refresh or choose Cash on Delivery.');
+      showError('Razorpay checkout script could not load. Please refresh or refresh the page.');
       return;
     }
 
@@ -323,7 +321,7 @@
     }).then(function (res) {
       return res.json().then(function (data) {
         if (!res.ok || !data.order_id || !data.key_id) {
-          throw new Error(data.error || 'Unable to start payment. Please try again or choose Cash on Delivery.');
+          throw new Error(data.error || 'Unable to start payment. Please try again or refresh the page.');
         }
         return data;
       });
@@ -381,7 +379,7 @@
       rzp.on('payment.failed', function (failResp) {
         resetButton();
         var reason = (failResp && failResp.error && failResp.error.description) || 'Payment failed.';
-        showError('Payment failed: ' + reason + ' Please try again or choose Cash on Delivery.');
+        showError('Payment failed: ' + reason + ' Please try again or refresh the page.');
       });
 
       rzp.open();
