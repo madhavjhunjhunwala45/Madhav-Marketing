@@ -1,0 +1,32 @@
+MADHAV MARKETING — GITHUB & GOOGLE MERCHANT CENTER UPLOAD GUIDE
+================================================================
+
+1. UPLOAD BOTH FILES TO THE ROOT OF YOUR GITHUB REPO
+   Repository: github.com/madhavjhunjhunwala45/Madhav-Marketing
+   Place right next to index.html and cart.html:
+     - return-policy.html
+     - checkout.html
+
+2. ADD THESE LINKS TO YOUR FOOTER (index.html, cart.html, product.html)
+   <a href="return-policy.html">Return &amp; Refund Policy</a>
+   <a href="checkout.html">Checkout</a>
+
+3. LINK cart.html TO checkout.html
+   Add a primary button inside cart.html linking to:
+     <a class="store-primary" href="checkout.html">Proceed to Checkout</a>
+
+4. PASTE THIS URL INTO GOOGLE MERCHANT CENTER
+   Return Policy URL:
+     https://madhavmarketingayurveda.in/return-policy.html
+
+   Shipping Settings in Google Merchant Center (must match page):
+     - Flat rate: ₹100 for orders below ₹1,000
+     - Free shipping: ₹0 for orders ₹1,000 and above
+     - Handling time: 1–2 business days
+     - Transit time: 3–7 business days
+
+5. RETURN POLICY DETAILS INCLUDED (matches Schema.org JSON-LD):
+   - Unopened & unused items: 7 days from delivery (customer pays return shipping)
+   - Damaged / leaking / wrong / expired / missing: report within 48 hours (free return/replacement)
+   - Restocking fee: ₹0
+   - Refunds: initiated within 3–5 business days (bank credit 5–7 business days)

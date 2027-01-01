@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout | Madhav Marketing</title>
+<meta name="description" content="Complete your Madhav Marketing Ayurvedic order online. Flat ₹100 delivery below ₹1,000; free delivery on orders ₹1,000 and above across India.">
+<meta name="theme-color" content="#194335">
+<link rel="canonical" href="https://madhavmarketingayurveda.in/checkout.html">
+<link rel="icon" type="image/png" href="assets/favicon.png?v=20261101-clean">
+<link rel="stylesheet" href="styles.css?v=20261220-color2">
+<style>
+  .checkout-main{padding:clamp(2rem,4vw,3.5rem) 0 4.5rem}
+  .checkout-head{margin-bottom:1.75rem;border-bottom:1.5px solid rgba(25,67,53,.14);padding-bottom:1.25rem}
+  .checkout-eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a6a2d;margin:0 0 .45rem}
+  .checkout-head h1{margin:0 0 .35rem;color:#194335}
+  .checkout-head p{margin:0;color:#4f5d55;font-size:.95rem}
+  .shipping-banner{background:#f3efe3;border:1px solid rgba(197,166,99,.45);border-radius:10px;padding:.9rem 1.15rem;margin-bottom:1.5rem;font-size:.92rem;color:#194335}
+  .shipping-bar-track{height:7px;background:rgba(25,67,53,.12);border-radius:99px;margin-top:.55rem;overflow:hidden}
+  .shipping-bar-fill{height:100%;background:#194335;border-radius:99px;transition:width 220ms ease}
+  .checkout-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.9fr);gap:2rem;align-items:start}
+  @media(max-width:860px){.checkout-grid{grid-template-columns:1fr}}
+  .co-card{background:#fff;border:1px solid rgba(25,67,53,.14);border-radius:14px;padding:clamp(1.25rem,3vw,1.85rem);box-shadow:0 4px 20px rgba(25,67,53,.04)}
+  .co-card h2{font-size:1.22rem;color:#194335;margin:0 0 1rem;padding-bottom:.5rem;border-bottom:1px solid rgba(25,67,53,.1)}
+  .co-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:560px){.co-row{grid-template-columns:1fr}}
+  .co-field{margin-bottom:1rem}
+  .co-field label{display:block;font-size:.86rem;font-weight:600;color:#1f3028;margin-bottom:.35rem}
+  .co-field input,.co-field select,.co-field textarea{width:100%;box-sizing:border-box;padding:.72rem .85rem;border:1.5px solid #c5cfc6;border-radius:8px;font:inherit;font-size:.95rem;color:#1f3028;background:#fff}
+  .co-field input:focus,.co-field select:focus,.co-field textarea:focus{outline:none;border-color:#194335;box-shadow:0 0 0 3px rgba(25,67,53,.12)}
+  .co-field textarea{min-height:74px;resize:vertical}
+  .pay-options{display:grid;gap:.65rem;margin-top:.35rem}
+  .pay-option{display:flex;gap:.75rem;align-items:flex-start;padding:.85rem 1rem;border:1.5px solid #cfd7d0;border-radius:10px;cursor:pointer;background:#fbf8f0}
+  .pay-option input{margin-top:.2rem;accent-color:#194335}
+  .pay-option strong{display:block;font-size:.94rem;color:#194335}
+  .pay-option span{display:block;font-size:.83rem;color:#4f5d55}
+  .co-consent{display:flex;gap:.6rem;align-items:flex-start;font-size:.88rem;color:#33423a;margin:1rem 0 1.25rem;line-height:1.5}
+  .co-consent input{margin-top:.25rem;accent-color:#194335}
+  .co-consent a{color:#194335;font-weight:600}
+  .co-submit{width:100%;min-height:52px;border:0;border-radius:10px;background:#194335;color:#fbf8f0;font:inherit;font-size:1rem;font-weight:700;cursor:pointer;transition:opacity 150ms ease}
+  .co-submit:hover{opacity:.92}
+  .co-submit:disabled{opacity:.55;cursor:not-allowed}
+  .co-error{background:#fdecea;border:1px solid #e6a9a2;color:#7a2219;border-radius:8px;padding:.75rem 1rem;font-size:.9rem;margin-bottom:1rem;display:none}
+  .co-error.show{display:block}
+  .cart-item{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;padding:.78rem 0;border-bottom:1px solid rgba(25,67,53,.1)}
+  .cart-item-info strong{display:block;font-size:.95rem;color:#194335;line-height:1.3}
+  .cart-item-info span{font-size:.82rem;color:#5a6961}
+  .qty-ctrl{display:inline-flex;align-items:center;border:1px solid #c5cfc6;border-radius:7px;overflow:hidden;margin-top:.45rem}
+  .qty-ctrl button{width:30px;height:28px;border:0;background:#f4f2ec;color:#194335;font-weight:700;cursor:pointer}
+  .qty-ctrl span{padding:0 .65rem;font-size:.88rem;font-weight:600}
+  .remove-btn{background:none;border:0;color:#8a3b32;font-size:.8rem;cursor:pointer;padding:0;margin-left:.6rem;text-decoration:underline}
+  .item-price{font-weight:700;color:#194335;white-space:nowrap;font-size:.95rem}
+  .quick-add{display:flex;gap:.5rem;margin-top:1rem;padding-top:.9rem;border-top:1px dashed rgba(25,67,53,.2)}
+  .quick-add select{flex:1;padding:.55rem .65rem;border:1px solid #c5cfc6;border-radius:7px;font:inherit;font-size:.86rem}
+  .quick-add button{padding:.55rem .9rem;border:1px solid #194335;background:transparent;color:#194335;border-radius:7px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;white-space:nowrap}
+  .summary-totals{margin-top:1rem;padding-top:.9rem;border-top:1.5px solid rgba(25,67,53,.14);font-size:.95rem}
+  .summary-line{display:flex;justify-content:space-between;margin-bottom:.5rem;color:#33423a}
+  .summary-line.free{color:#194335;font-weight:600}
+  .summary-total{display:flex;justify-content:space-between;margin-top:.7rem;padding-top:.7rem;border-top:1px solid rgba(25,67,53,.14);font-size:1.15rem;font-weight:700;color:#194335}
+  .summary-note{font-size:.8rem;color:#5a6961;margin:.8rem 0 0;line-height:1.5}
+  .empty-cart-box{padding:1.1rem;background:#fbf8f0;border:1px dashed #c5a663;border-radius:10px;text-align:center;font-size:.92rem;color:#46534b}
+  .confirm-box{display:none;max-width:680px;margin:0 auto;text-align:center;padding:2.2rem 1.8rem}
+  .confirm-box.show{display:block}
+  .confirm-badge{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:#194335;color:#fbf8f0;font-size:1.8rem;margin-bottom:1rem}
+  .confirm-id{display:inline-block;background:#f3efe3;border:1px solid #c5a663;border-radius:8px;padding:.55rem 1.1rem;font-weight:700;color:#194335;margin:.5rem 0 1.25rem}
+  .confirm-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.85rem;margin-top:1.5rem}
+  .btn-wa{display:inline-flex;align-items:center;justify-content:center;padding:.82rem 1.4rem;border-radius:8px;background:#194335;color:#fbf8f0;text-decoration:none;font-weight:600}
+  .btn-sec{display:inline-flex;align-items:center;justify-content:center;padding:.82rem 1.4rem;border-radius:8px;border:1.5px solid #194335;color:#194335;text-decoration:none;font-weight:600;background:#fff}
+</style>
+</head>
+<body class="checkout-page">
+<a class="skip-link" href="#checkout-content">Skip to content</a>
+
+<header class="site-header cart-page-header"><div class="wrap header-inner">
+  <a class="brand" href="index.html" aria-label="Madhav Marketing home">
+    <img class="brand-logo" src="assets/madhav-logo-transparent.png" width="473" height="267" alt="Madhav Marketing" decoding="async">
+  </a>
+  <nav class="detail-nav" aria-label="Main navigation">
+    <a href="index.html#products">Our range</a>
+    <a href="cart.html">Your cart</a>
+    <a href="return-policy.html">Return policy</a>
+    <a href="contact.html">Contact us</a>
+  </nav>
+</div></header>
+
+<main id="checkout-content" class="wrap checkout-main">
+  <div class="checkout-head" id="checkout-head">
+    <p class="checkout-eyebrow">Secure Direct Order &bull; India</p>
+    <h1>Checkout</h1>
+    <p>Flat <strong>&#8377;100 delivery</strong> on orders below <strong>&#8377;1,000</strong>. Orders of <strong>&#8377;1,000 or more ship FREE</strong>.</p>
+  </div>
+
+  <div id="checkout-form-view">
+    <div class="shipping-banner" id="shipping-banner" aria-live="polite">
+      <span id="shipping-banner-text">Add products to calculate your delivery charge.</span>
+      <div class="shipping-bar-track"><div class="shipping-bar-fill" id="shipping-bar-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="checkout-grid">
+      <!-- Shipping & Order Form -->
+      <section class="co-card" aria-labelledby="shipping-heading">
+        <h2 id="shipping-heading">Delivery Details</h2>
+        <div class="co-error" id="co-error" role="alert"></div>
+
+        <form id="checkout-form" novalidate>
+          <div class="co-row">
+            <div class="co-field">
+              <label for="co-name">Full Name *</label>
+              <input id="co-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Rajesh Kumar">
+            </div>
+            <div class="co-field">
+              <label for="co-phone">Mobile / WhatsApp Number *</label>
+              <input id="co-phone" name="phone" type="tel" autocomplete="tel" required inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
+            </div>
+          </div>
+
+          <div class="co-field">
+            <label for="co-email">Email Address (optional, for order updates)</label>
+            <input id="co-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+          </div>
+
+          <div class="co-field">
+            <label for="co-address">Full Delivery Address *</label>
+            <textarea id="co-address" name="address" autocomplete="street-address" required placeholder="House / Flat No., Street, Area / Colony"></textarea>
+          </div>
+
+          <div class="co-row">
+            <div class="co-field">
+              <label for="co-landmark">Landmark (optional)</label>
+              <input id="co-landmark" name="landmark" type="text" placeholder="Near temple, school, etc.">
+            </div>
+            <div class="co-field">
+              <label for="co-city">City / Town *</label>
+              <input id="co-city" name="city" type="text" autocomplete="address-level2" required placeholder="e.g. Patna">
+            </div>
+          </div>
+
+          <div class="co-row">
+            <div class="co-field">
+              <label for="co-state">State *</label>
+              <select id="co-state" name="state" autocomplete="address-level1" required>
+                <option value="">Select state</option>
+                <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option>
+                <option>Bihar</option><option>Chhattisgarh</option><option>Delhi</option>
+                <option>Goa</option><option>Gujarat</option><option>Haryana</option>
+                <option>Himachal Pradesh</option><option>Jammu &amp; Kashmir</option><option>Jharkhand</option>
+                <option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option>
+                <option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option>
+                <option>Mizoram</option><option>Nagaland</option><option>Odisha</option>
+                <option>Punjab</option><option>Rajasthan</option><option>Sikkim</option>
+                <option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option>
+                <option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option>
+                <option>Chandigarh</option><option>Puducherry</option>
+              </select>
+            </div>
+            <div class="co-field">
+              <label for="co-pincode">PIN Code *</label>
+              <input id="co-pincode" name="pincode" type="text" autocomplete="postal-code" required inputmode="numeric" maxlength="6" placeholder="6-digit PIN code">
+            </div>
+          </div>
+
+          <div class="co-field">
+            <label>Payment Method *</label>
+            <div class="pay-options">
+              <label class="pay-option">
+                <input type="radio" name="payment" value="Cash on Delivery (COD)" checked>
+                <div>
+                  <strong>Cash on Delivery (COD)</strong>
+                  <span>Pay in cash or UPI when your order arrives at your doorstep.</span>
+                </div>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="payment" value="UPI / Online Payment (Link after confirmation)">
+                <div>
+                  <strong>UPI / Online Payment</strong>
+                  <span>We will share our verified UPI payment link on WhatsApp / email once your order is confirmed.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="co-field">
+            <label for="co-notes">Order Notes (optional)</label>
+            <input id="co-notes" name="notes" type="text" placeholder="Any delivery instructions">
+          </div>
+
+          <label class="co-consent">
+            <input type="checkbox" id="co-agree" required>
+            <span>I agree to Madhav Marketing&rsquo;s <a href="return-policy.html" target="_blank" rel="noopener">Return, Replacement &amp; Refund Policy</a> and understand shipping is &#8377;100 for orders below &#8377;1,000 (free for &#8377;1,000+).</span>
+          </label>
+
+          <button type="submit" class="co-submit" id="co-submit">Place Order</button>
+        </form>
+      </section>
+
+      <!-- Live Order Summary -->
+      <aside class="co-card" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Order Summary</h2>
+        <div id="co-cart-items"></div>
+
+        <div class="quick-add" aria-label="Add a product">
+          <select id="quick-add-select" aria-label="Choose product to add"></select>
+          <button type="button" id="quick-add-btn">+ Add</button>
+        </div>
+
+        <div class="summary-totals">
+          <div class="summary-line"><span>Subtotal</span><span id="sum-subtotal">&#8377;0</span></div>
+          <div class="summary-line" id="sum-shipping-row"><span>Delivery Charge</span><span id="sum-shipping">&#8377;0</span></div>
+          <div class="summary-total"><span>Total Payable</span><span id="sum-total">&#8377;0</span></div>
+        </div>
+        <p class="summary-note">Prices are inclusive of applicable taxes. Dispatched within 1&ndash;2 business days. View our <a href="return-policy.html">Return &amp; Refund Policy</a>.</p>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Order Confirmation -->
+  <section class="co-card confirm-box" id="confirm-box" aria-live="polite">
+    <div class="confirm-badge" aria-hidden="true">&#10003;</div>
+    <h2 style="border:0;padding:0;font-size:1.6rem;">Thank you! Your order is received.</h2>
+    <p style="color:#4f5d55;margin:.25rem 0 0;">We have recorded your order details and will confirm dispatch shortly.</p>
+    <div class="confirm-id" id="confirm-order-id">Order #MM</div>
+    <div id="confirm-details" style="text-align:left;background:#fbf8f0;border:1px solid rgba(25,67,53,.14);border-radius:10px;padding:1rem 1.25rem;font-size:.93rem;line-height:1.65;"></div>
+    <div class="confirm-actions">
+      <a class="btn-wa" id="confirm-wa-btn" href="#" target="_blank" rel="noopener noreferrer">Send Order on WhatsApp</a>
+      <a class="btn-sec" href="index.html#products">Continue Shopping</a>
+    </div>
+  </section>
+</main>
+
+<footer class="cart-page-footer"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Madhav Marketing home">
+    <img class="brand-logo" loading="lazy" src="assets/madhav-logo-transparent.png" width="473" height="267" alt="Madhav Marketing" decoding="async">
+  </a>
+  <div class="footer-location"><p><strong>Store &amp; Supply Address:</strong> <span class="formatted-supply-address">Jagdamba Agency
+Motijheel, Muzaffarpur
+Bihar 842001, India</span></p></div>
+  <p>Traditional roots. Everyday care. <span class="mm-established">Est. 2019</span></p>
+  <div class="footer-links">
+    <a href="return-policy.html">Return &amp; Refund Policy</a>
+    <a href="cart.html">Your cart</a>
+    <a href="contact.html">Contact us</a>
+  </div>
+</div></footer>
+
+<script>
+(function () {
+  var CART_KEY = 'madhav-cart-v1';
+  var FORMSPREE_URL = 'https://formspree.io/f/xqpedgqb';
+  var WHATSAPP_NUMBER = '919431655050';
+  var FLAT_DELIVERY = 100;
+  var FREE_DELIVERY_MIN = 1000;
+
+  // Catalog synced with store-config.mjs
+  var CATALOG = [
+    { sku: 'dard-capsule', name: 'Dard Haran Capsules', pack: '30 Capsules', price: 225 },
+    { sku: 'dard-oil-50', name: 'Dard Haran Oil', pack: '50 ml', price: 120 },
+    { sku: 'dard-oil-100', name: 'Dard Haran Oil', pack: '100 ml', price: 220 },
+    { sku: 'kabj-haran', name: 'Kabj Haran Granules', pack: '100 g', price: 105 },
+    { sku: 'madhumeh-haran', name: 'Madhumeh Haran', pack: '200 g', price: 298 },
+    { sku: 'madhumeh-haran-bkr', name: 'Madhumeh Haran BKR', pack: '200 g', price: 775 },
+    { sku: 'hriday-rakshak', name: 'Hriday Rakshak Yog', pack: '200 g', price: 349 },
+    { sku: 'arshharan', name: 'Arsh Harn Syrup', pack: '300 ml', price: 210 },
+    { sku: 'arshharan-capsules', name: 'Arsh Harn Capsules', pack: '30 Capsules', price: 225 }
+  ];
+
+  var LEGACY_MAP = {
+    'madhumeh-value': 'madhumeh-haran',
+    'madhumeh-premium': 'madhumeh-haran-bkr'
+  };
+
+  function findProduct(sku) {
+    var realSku = LEGACY_MAP[sku] || sku;
+    return CATALOG.find(function (p) { return p.sku === realSku; }) || null;
+  }
+
+  function loadCart() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+      var list = Array.isArray(raw) ? raw : (Array.isArray(raw.items) ? raw.items : []);
+      var map = {};
+      list.forEach(function (row) {
+        var sku = row && (row.sku || row.id);
+        var qty = Math.max(1, Math.min(20, parseInt(row && (row.quantity || row.qty), 10) || 0));
+        var prod = findProduct(sku);
+        if (prod && qty > 0) {
+          map[prod.sku] = Math.min(20, (map[prod.sku] || 0) + qty);
+        }
+      });
+      return Object.keys(map).map(function (sku) { return { sku: sku, quantity: map[sku] }; });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveCart(items) {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(items)); } catch (e) {}
+  }
+
+  function inr(n) {
+    return '\u20B9' + Number(n || 0).toLocaleString('en-IN');
+  }
+
+  function calcTotals(items) {
+    var subtotal = items.reduce(function (sum, item) {
+      var p = findProduct(item.sku);
+      return sum + (p ? p.price * item.quantity : 0);
+    }, 0);
+    var shipping = subtotal === 0 ? 0 : (subtotal < FREE_DELIVERY_MIN ? FLAT_DELIVERY : 0);
+    return { subtotal: subtotal, shipping: shipping, total: subtotal + shipping };
+  }
+
+  var cart = loadCart();
+  var itemsEl = document.getElementById('co-cart-items');
+  var quickSelect = document.getElementById('quick-add-select');
+  var quickBtn = document.getElementById('quick-add-btn');
+  var bannerText = document.getElementById('shipping-banner-text');
+  var bannerFill = document.getElementById('shipping-bar-fill');
+  var sumSub = document.getElementById('sum-subtotal');
+  var sumShip = document.getElementById('sum-shipping');
+  var sumShipRow = document.getElementById('sum-shipping-row');
+  var sumTotal = document.getElementById('sum-total');
+  var errBox = document.getElementById('co-error');
+  var form = document.getElementById('checkout-form');
+  var submitBtn = document.getElementById('co-submit');
+
+  CATALOG.forEach(function (p) {
+    var opt = document.createElement('option');
+    opt.value = p.sku;
+    opt.textContent = p.name + ' (' + p.pack + ') \u2014 ' + inr(p.price);
+    quickSelect.appendChild(opt);
+  });
+
+  function render() {
+    itemsEl.innerHTML = '';
+    if (!cart.length) {
+      itemsEl.innerHTML = '<div class="empty-cart-box">Your cart is empty. Use the selector below to add products and check out.</div>';
+    } else {
+      cart.forEach(function (item) {
+        var p = findProduct(item.sku);
+        if (!p) return;
+        var div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML =
+          '<div class="cart-item-info">' +
+            '<strong>' + p.name + '</strong>' +
+            '<span>' + p.pack + ' &times; ' + inr(p.price) + '</span>' +
+            '<div>' +
+              '<span class="qty-ctrl">' +
+                '<button type="button" data-act="dec" data-sku="' + p.sku + '" aria-label="Decrease quantity">&minus;</button>' +
+                '<span>' + item.quantity + '</span>' +
+                '<button type="button" data-act="inc" data-sku="' + p.sku + '" aria-label="Increase quantity">+</button>' +
+              '</span>' +
+              '<button type="button" class="remove-btn" data-act="rm" data-sku="' + p.sku + '">Remove</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="item-price">' + inr(p.price * item.quantity) + '</div>';
+        itemsEl.appendChild(div);
+      });
+    }
+
+    var t = calcTotals(cart);
+    sumSub.textContent = inr(t.subtotal);
+    if (t.subtotal === 0) {
+      sumShip.textContent = inr(0);
+      sumShipRow.classList.remove('free');
+      bannerText.innerHTML = 'Flat <strong>' + inr(FLAT_DELIVERY) + ' delivery</strong> below ' + inr(FREE_DELIVERY_MIN) + ' &bull; <strong>Free delivery</strong> on orders ' + inr(FREE_DELIVERY_MIN) + '+.';
+      bannerFill.style.width = '0%';
+    } else if (t.shipping === 0) {
+      sumShip.textContent = 'FREE';
+      sumShipRow.classList.add('free');
+      bannerText.innerHTML = '<strong>Free delivery unlocked!</strong> Your order qualifies for &#8377;0 shipping across India.';
+      bannerFill.style.width = '100%';
+    } else {
+      var remaining = FREE_DELIVERY_MIN - t.subtotal;
+      sumShip.textContent = inr(t.shipping);
+      sumShipRow.classList.remove('free');
+      bannerText.innerHTML = 'Add <strong>' + inr(remaining) + '</strong> more to unlock <strong>FREE delivery</strong> (currently ' + inr(FLAT_DELIVERY) + ' flat rate).';
+      bannerFill.style.width = Math.min(99, Math.round((t.subtotal / FREE_DELIVERY_MIN) * 100)) + '%';
+    }
+    sumTotal.textContent = inr(t.total);
+  }
+
+  itemsEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var sku = btn.getAttribute('data-sku');
+    var act = btn.getAttribute('data-act');
+    var idx = cart.findIndex(function (i) { return i.sku === sku; });
+    if (idx === -1) return;
+    if (act === 'inc') cart[idx].quantity = Math.min(20, cart[idx].quantity + 1);
+    if (act === 'dec') cart[idx].quantity = Math.max(1, cart[idx].quantity - 1);
+    if (act === 'rm') cart.splice(idx, 1);
+    saveCart(cart);
+    render();
+  });
+
+  quickBtn.addEventListener('click', function () {
+    var sku = quickSelect.value;
+    if (!sku) return;
+    var existing = cart.find(function (i) { return i.sku === sku; });
+    if (existing) existing.quantity = Math.min(20, existing.quantity + 1);
+    else cart.push({ sku: sku, quantity: 1 });
+    saveCart(cart);
+    render();
+  });
+
+  function showError(msg) {
+    errBox.textContent = msg;
+    errBox.classList.add('show');
+    errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function makeOrderId() {
+    var d = new Date();
+    var ymd = d.getFullYear().toString() +
+      String(d.getMonth() + 1).padStart(2, '0') +
+      String(d.getDate()).padStart(2, '0');
+    var rand = String(Math.floor(1000 + Math.random() * 9000));
+    return 'MM-' + ymd + '-' + rand;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errBox.classList.remove('show');
+
+    if (!cart.length) return showError('Please add at least one product to your cart before placing an order.');
+
+    var name = document.getElementById('co-name').value.trim();
+    var phone = document.getElementById('co-phone').value.replace(/\D/g, '');
+    var email = document.getElementById('co-email').value.trim();
+    var address = document.getElementById('co-address').value.trim();
+    var landmark = document.getElementById('co-landmark').value.trim();
+    var city = document.getElementById('co-city').value.trim();
+    var state = document.getElementById('co-state').value.trim();
+    var pincode = document.getElementById('co-pincode').value.replace(/\D/g, '');
+    var payment = (form.querySelector('input[name="payment"]:checked') || {}).value || 'Cash on Delivery (COD)';
+    var notes = document.getElementById('co-notes').value.trim();
+    var agreed = document.getElementById('co-agree').checked;
+
+    if (name.length < 2) return showError('Please enter your full name.');
+    if (phone.length !== 10) return showError('Please enter a valid 10-digit mobile / WhatsApp number.');
+    if (address.length < 8) return showError('Please enter your complete delivery address.');
+    if (!city) return showError('Please enter your city or town.');
+    if (!state) return showError('Please select your state.');
+    if (pincode.length !== 6) return showError('Please enter a valid 6-digit PIN code.');
+    if (!agreed) return showError('Please agree to the Return, Replacement & Refund Policy to continue.');
+
+    var t = calcTotals(cart);
+    var orderId = makeOrderId();
+    var lines = cart.map(function (item) {
+      var p = findProduct(item.sku);
+      return p.name + ' (' + p.pack + ') x ' + item.quantity + ' = ' + inr(p.price * item.quantity);
+    });
+
+    var orderText = [
+      'New Order: ' + orderId,
+      'Name: ' + name,
+      'Phone: +91 ' + phone,
+      email ? 'Email: ' + email : null,
+      'Address: ' + address + (landmark ? ', Landmark: ' + landmark : '') + ', ' + city + ', ' + state + ' - ' + pincode,
+      'Payment: ' + payment,
+      notes ? 'Notes: ' + notes : null,
+      '',
+      'Items:',
+      lines.join('\n'),
+      '',
+      'Subtotal: ' + inr(t.subtotal),
+      'Delivery: ' + (t.shipping === 0 ? 'FREE' : inr(t.shipping)),
+      'Total Payable: ' + inr(t.total)
+    ].filter(Boolean).join('\n');
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Placing Order...';
+
+    fetch(FORMSPREE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'Madhav Marketing Order ' + orderId + ' (' + inr(t.total) + ')',
+        order_id: orderId,
+        name: name,
+        phone: '+91 ' + phone,
+        email: email || 'Not provided',
+        address: address + (landmark ? ', ' + landmark : ''),
+        city: city,
+        state: state,
+        pincode: pincode,
+        payment_method: payment,
+        notes: notes || 'None',
+        items: lines.join(' | '),
+        subtotal_inr: t.subtotal,
+        delivery_inr: t.shipping,
+        total_inr: t.total,
+        message: orderText
+      })
+    }).then(function (res) {
+      return Boolean(res && res.ok);
+    }).catch(function () {
+      return false;
+    }).then(function (sentOk) {
+      if (sentOk) {
+        cart = [];
+        saveCart(cart);
+      } else {
+        var heading = document.querySelector('#confirm-box h2');
+        if (heading) heading.textContent = 'One quick step to confirm your order';
+        var sub = document.querySelector('#confirm-box p');
+        if (sub) sub.textContent = 'We could not submit the online form right now. Please tap "Send Order on WhatsApp" below to complete your order immediately.';
+      }
+      document.getElementById('checkout-form-view').style.display = 'none';
+      document.getElementById('checkout-head').style.display = 'none';
+      document.getElementById('confirm-order-id').textContent = 'Order #' + orderId;
+      document.getElementById('confirm-details').innerHTML =
+        '<strong>Deliver to:</strong> ' + name + ' (+91 ' + phone + ')<br>' +
+        address + (landmark ? ', ' + landmark : '') + ', ' + city + ', ' + state + ' &ndash; ' + pincode + '<br>' +
+        '<strong>Payment:</strong> ' + payment + '<br>' +
+        '<strong>Items:</strong><br>' + lines.join('<br>') + '<br><br>' +
+        '<strong>Subtotal:</strong> ' + inr(t.subtotal) + ' &nbsp;|&nbsp; ' +
+        '<strong>Delivery:</strong> ' + (t.shipping === 0 ? 'FREE' : inr(t.shipping)) + '<br>' +
+        '<strong>Total Payable:</strong> ' + inr(t.total);
+      document.getElementById('confirm-wa-btn').href =
+        'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(orderText);
+      document.getElementById('confirm-box').classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
