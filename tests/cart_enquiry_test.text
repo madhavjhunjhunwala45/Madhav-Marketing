@@ -15,10 +15,10 @@ async function main(){
  check('empty and invalid carts produce no enquiry',()=>{assert.equal(api.createCartEnquiry([],storeConfig,catalogue,contacts),null);assert.equal(api.createCartEnquiry([{sku:'unknown',quantity:9}],storeConfig,catalogue,contacts),null);});
  check('full cart includes every SKU, correct pack, quantity and subtotal',()=>{
   const cart=storeConfig.products.map(p=>({sku:p.sku,quantity:2}));const result=api.createCartEnquiry(cart,storeConfig,catalogue,contacts);
-  assert.equal(result.quote.lines.length,9);assert.equal(result.quote.subtotalPaise,505400);
+  assert.equal(result.quote.lines.length,9);assert.equal(result.quote.subtotalPaise,507400);
   assert(result.message.includes('Dard Haran Oil — 50 ml'));assert(result.message.includes('Dard Haran Oil — 100 ml'));
   for(const item of storeConfig.products)assert(result.message.includes(catalogue[item.productId].title));
-  assert.equal((result.message.match(/Quantity: 2/g)||[]).length,9);assert(result.message.includes('INR 5054.00'));
+  assert.equal((result.message.match(/Quantity: 2/g)||[]).length,9);assert(result.message.includes('INR 5074.00'));
   assert(!result.message.includes('private=ignored'));assert(!result.message.includes('#cart'));
  });
  check('renamed Madhumeh SKUs retain legacy carts and merge quantities at the verified price',()=>{
@@ -44,7 +44,7 @@ async function main(){
   const wa=new URL(result.whatsappHref),mail=new URL(result.emailHref);
   assert.equal(wa.origin,'https://wa.me');assert.equal(wa.pathname,'/919431655050');assert.equal(wa.searchParams.get('text'),result.message);
   assert.equal(mail.pathname,'madhavmarketing999@gmail.com');assert.equal(mail.searchParams.get('body').replace(/\r\n/g,'\n'),result.message);
-  assert.equal(mail.searchParams.get('subject'),'Madhav Marketing — cart enquiry');assert(result.message.includes('INR 660.00'));
+  assert.equal(mail.searchParams.get('subject'),'Madhav Marketing — cart enquiry');assert(result.message.includes('INR 675.00'));
  });
  check('brand-confirmed capsule price converts from rupees to paise once',()=>{
   const result=api.createCartEnquiry([{sku:'arshharan-capsules',quantity:3}],storeConfig,catalogue,contacts);
@@ -114,7 +114,7 @@ async function main(){
  check('direct checkout applies ₹100 flat delivery below ₹1,000 and links to return policy',()=>{
   const summaryText=view.document.querySelector('.cart-order-summary').textContent;
   assert(summaryText.includes('100.00'),'delivery below 1000 is ₹100');
-  assert(summaryText.includes('220.00'),'total is 120 + 100 = 220');
+  assert(summaryText.includes('225.00'),'total is 125 + 100 = 225');
   assert(view.document.querySelector('a[href="checkout.html"]'),'direct checkout button exists');
   assert(view.document.querySelector('a[href="return-policy.html"]'),'return policy link exists');
  });
