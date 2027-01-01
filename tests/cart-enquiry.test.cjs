@@ -103,12 +103,12 @@ async function main(){
  let view=await mount([{sku:'dard-oil-50',quantity:1}],{deferCatalogue:true});
  check('cart initializes once when its module finishes before deferred product data',()=>{
   assert.equal(view.document.querySelectorAll('#madhav-store').length,1);
-  assert.equal(view.document.querySelectorAll('a[href="checkout.html"]').length,1);
+  assert.equal(view.document.querySelectorAll('.cart-order-summary a[href="checkout.html"]').length,1);
  });
  view=await mount([{sku:'dard-oil-50',quantity:1}],{deferCatalogue:'interactive'});
  check('cart waits for deferred product data during interactive document state',()=>{
   assert.equal(view.document.querySelectorAll('#madhav-store').length,1);
-  assert.equal(view.document.querySelectorAll('a[href="checkout.html"]').length,1);
+  assert.equal(view.document.querySelectorAll('.cart-order-summary a[href="checkout.html"]').length,1);
  });
  view=await mount([{sku:'dard-oil-50',quantity:1}]);
  check('direct checkout applies ₹100 flat delivery below ₹1,000 and links to return policy',()=>{
