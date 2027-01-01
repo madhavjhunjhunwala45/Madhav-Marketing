@@ -9,6 +9,7 @@
 <link rel="canonical" href="https://madhavmarketingayurveda.in/checkout.html">
 <link rel="icon" type="image/png" href="assets/favicon.png?v=20261101-clean">
 <link rel="stylesheet" href="styles.css?v=20261220-color2">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <style>
   .checkout-main{padding:clamp(2rem,4vw,3.5rem) 0 4.5rem}
   .checkout-head{margin-bottom:1.75rem;border-bottom:1.5px solid rgba(25,67,53,.14);padding-bottom:1.25rem}
@@ -170,10 +171,10 @@
                 </div>
               </label>
               <label class="pay-option">
-                <input type="radio" name="payment" value="UPI / Online Payment (Link after confirmation)">
+                <input type="radio" name="payment" value="Online Payment (Razorpay)">
                 <div>
-                  <strong>UPI / Online Payment</strong>
-                  <span>We will share our verified UPI payment link on WhatsApp / email once your order is confirmed.</span>
+                  <strong>UPI / Cards / Netbanking (Razorpay)</strong>
+                  <span>Pay securely online via UPI, Credit/Debit Card, Wallet, or Netbanking.</span>
                 </div>
               </label>
             </div>
@@ -469,59 +470,164 @@ Bihar 842001, India</span></p></div>
       'Total Payable: ' + inr(t.total)
     ].filter(Boolean).join('\n');
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Placing Order...';
+    function resetButton() {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Place Order';
+    }
 
-    fetch(FORMSPREE_URL, {
+    function finalizeOrder(extraPaymentInfo, isPaidOnline) {
+      var fullText = orderText + (extraPaymentInfo ? '\n' + extraPaymentInfo : '');
+      return fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'Madhav Marketing ' + (isPaidOnline ? 'PAID ' : '') + 'Order ' + orderId + ' (' + inr(t.total) + ')',
+          order_id: orderId,
+          name: name,
+          phone: '+91 ' + phone,
+          email: email || 'Not provided',
+          address: address + (landmark ? ', ' + landmark : ''),
+          city: city,
+          state: state,
+          pincode: pincode,
+          payment_method: payment,
+          payment_status: isPaidOnline ? 'PAID (Verified)' : 'COD / Pending',
+          notes: notes || 'None',
+          items: lines.join(' | '),
+          subtotal_inr: t.subtotal,
+          delivery_inr: t.shipping,
+          total_inr: t.total,
+          message: fullText
+        })
+      }).then(function (res) {
+        return Boolean(res && res.ok);
+      }).catch(function () {
+        return false;
+      }).then(function (sentOk) {
+        if (sentOk || isPaidOnline) {
+          cart = [];
+          saveCart(cart);
+        }
+        if (!sentOk && !isPaidOnline) {
+          var heading = document.querySelector('#confirm-box h2');
+          if (heading) heading.textContent = 'One quick step to confirm your order';
+          var sub = document.querySelector('#confirm-box p');
+          if (sub) sub.textContent = 'We could not submit the online form right now. Please tap "Send Order on WhatsApp" below to complete your order immediately.';
+        } else if (isPaidOnline) {
+          var pHeading = document.querySelector('#confirm-box h2');
+          if (pHeading) pHeading.textContent = 'Payment verified! Order confirmed.';
+          var pSub = document.querySelector('#confirm-box p');
+          if (pSub) pSub.textContent = 'Thank you for your payment. We will dispatch your order within 1\u20132 business days.';
+        }
+        document.getElementById('checkout-form-view').style.display = 'none';
+        document.getElementById('checkout-head').style.display = 'none';
+        document.getElementById('confirm-order-id').textContent = 'Order #' + orderId;
+        document.getElementById('confirm-details').innerHTML =
+          '<strong>Deliver to:</strong> ' + name + ' (+91 ' + phone + ')<br>' +
+          address + (landmark ? ', ' + landmark : '') + ', ' + city + ', ' + state + ' &ndash; ' + pincode + '<br>' +
+          '<strong>Payment:</strong> ' + payment + (extraPaymentInfo ? ' &mdash; <em>' + extraPaymentInfo.replace(/\n/g, ' | ') + '</em>' : '') + '<br>' +
+          '<strong>Items:</strong><br>' + lines.join('<br>') + '<br><br>' +
+          '<strong>Subtotal:</strong> ' + inr(t.subtotal) + ' &nbsp;|&nbsp; ' +
+          '<strong>Delivery:</strong> ' + (t.shipping === 0 ? 'FREE' : inr(t.shipping)) + '<br>' +
+          '<strong>' + (isPaidOnline ? 'Total Paid' : 'Total Payable') + ':</strong> ' + inr(t.total);
+        document.getElementById('confirm-wa-btn').href =
+          'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(fullText);
+        document.getElementById('confirm-box').classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    if (payment.indexOf('Razorpay') === -1) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Placing Order...';
+      finalizeOrder('', false);
+      return;
+    }
+
+    if (typeof window.Razorpay !== 'function') {
+      showError('Razorpay checkout script could not load. Please check your internet connection or choose Cash on Delivery.');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Opening Payment...';
+
+    fetch('/api/create-order', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        _subject: 'Madhav Marketing Order ' + orderId + ' (' + inr(t.total) + ')',
-        order_id: orderId,
-        name: name,
-        phone: '+91 ' + phone,
-        email: email || 'Not provided',
-        address: address + (landmark ? ', ' + landmark : ''),
-        city: city,
-        state: state,
-        pincode: pincode,
-        payment_method: payment,
-        notes: notes || 'None',
-        items: lines.join(' | '),
-        subtotal_inr: t.subtotal,
-        delivery_inr: t.shipping,
-        total_inr: t.total,
-        message: orderText
+        items: cart,
+        currency: 'INR',
+        receipt: orderId
       })
     }).then(function (res) {
-      return Boolean(res && res.ok);
-    }).catch(function () {
-      return false;
-    }).then(function (sentOk) {
-      if (sentOk) {
-        cart = [];
-        saveCart(cart);
-      } else {
-        var heading = document.querySelector('#confirm-box h2');
-        if (heading) heading.textContent = 'One quick step to confirm your order';
-        var sub = document.querySelector('#confirm-box p');
-        if (sub) sub.textContent = 'We could not submit the online form right now. Please tap "Send Order on WhatsApp" below to complete your order immediately.';
-      }
-      document.getElementById('checkout-form-view').style.display = 'none';
-      document.getElementById('checkout-head').style.display = 'none';
-      document.getElementById('confirm-order-id').textContent = 'Order #' + orderId;
-      document.getElementById('confirm-details').innerHTML =
-        '<strong>Deliver to:</strong> ' + name + ' (+91 ' + phone + ')<br>' +
-        address + (landmark ? ', ' + landmark : '') + ', ' + city + ', ' + state + ' &ndash; ' + pincode + '<br>' +
-        '<strong>Payment:</strong> ' + payment + '<br>' +
-        '<strong>Items:</strong><br>' + lines.join('<br>') + '<br><br>' +
-        '<strong>Subtotal:</strong> ' + inr(t.subtotal) + ' &nbsp;|&nbsp; ' +
-        '<strong>Delivery:</strong> ' + (t.shipping === 0 ? 'FREE' : inr(t.shipping)) + '<br>' +
-        '<strong>Total Payable:</strong> ' + inr(t.total);
-      document.getElementById('confirm-wa-btn').href =
-        'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(orderText);
-      document.getElementById('confirm-box').classList.add('show');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return res.json().then(function (data) {
+        if (!res.ok || !data.order_id || !data.key_id) {
+          throw new Error(data.error || 'Unable to start payment. Please try again or choose Cash on Delivery.');
+        }
+        return data;
+      });
+    }).then(function (orderData) {
+      var rzp = new window.Razorpay({
+        key: orderData.key_id,
+        amount: orderData.amount,
+        currency: orderData.currency || 'INR',
+        name: 'Madhav Marketing',
+        description: 'Order ' + orderId,
+        order_id: orderData.order_id,
+        prefill: {
+          name: name,
+          email: email || '',
+          contact: '+91' + phone
+        },
+        notes: {
+          receipt: orderId,
+          city: city,
+          pincode: pincode
+        },
+        theme: { color: '#194335' },
+        modal: {
+          ondismiss: function () {
+            resetButton();
+            showError('Payment cancelled. Your cart is saved whenever you are ready to try again.');
+          }
+        },
+        handler: function (response) {
+          submitBtn.textContent = 'Verifying Payment...';
+          fetch('/api/verify-payment', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature
+            })
+          }).then(function (vRes) {
+            return vRes.json().then(function (vData) {
+              if (!vRes.ok || !vData.verified) {
+                throw new Error(vData.error || 'Payment verification failed. Contact support with Payment ID: ' + response.razorpay_payment_id);
+              }
+              return vData;
+            });
+          }).then(function (vData) {
+            finalizeOrder('Razorpay Payment ID: ' + vData.payment_id + '\nRazorpay Order ID: ' + vData.order_id, true);
+          }).catch(function (vErr) {
+            resetButton();
+            showError(vErr.message || 'Payment verification failed. Please contact support.');
+          });
+        }
+      });
+
+      rzp.on('payment.failed', function (failResp) {
+        resetButton();
+        var reason = (failResp && failResp.error && failResp.error.description) || 'Payment failed.';
+        showError('Payment failed: ' + reason + ' Please try again or choose Cash on Delivery.');
+      });
+
+      rzp.open();
+    }).catch(function (err) {
+      resetButton();
+      showError(err.message || 'Could not initialize payment. Please try again.');
     });
   });
 

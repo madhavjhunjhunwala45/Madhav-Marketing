@@ -1,24 +1,34 @@
-MADHAV MARKETING — DIRECT CHECKOUT & RETURN POLICY UPLOAD GUIDE
-================================================================
+MADHAV MARKETING — RAZORPAY + DIRECT CHECKOUT + RETURN POLICY GUIDE
+==================================================================
 
-UPLOAD ALL 5 FILES TO THE ROOT OF YOUR GITHUB REPO
-(github.com/madhavjhunjhunwala45/Madhav-Marketing — replace existing files):
-  1. return-policy.html   (new — Google Merchant Center return & shipping policy)
-  2. checkout.html        (new — direct checkout page with Formspree + COD/UPI + WhatsApp fallback)
-  3. cart.html            (updated — cache-busted shop.js + Return Policy & Checkout footer links)
-  4. shop.js              (updated — live ₹100 / FREE ₹1,000+ delivery, Total row & Proceed to Checkout button)
-  5. store-config.mjs     (updated — switches checkout status to 'direct' and delivery rate to active)
+1. UPLOAD THESE FILES TO YOUR GITHUB REPO
+   (github.com/madhavjhunjhunwala45/Madhav-Marketing):
+     - api/create-order.js   (new serverless endpoint)
+     - api/verify-payment.js (new HMAC-SHA256 verification endpoint)
+     - checkout.html         (Razorpay Standard Checkout + COD + Formspree)
+     - cart.html             (Direct Checkout link + Return Policy footer link)
+     - shop.js               (Live ₹100 / FREE ₹1,000+ delivery + Total + Proceed to Checkout)
+     - store-config.mjs      (checkout.status = 'direct', delivery active)
+     - return-policy.html    (Final Google Merchant Center policy)
+     - package.json          (adds "razorpay" SDK dependency)
+     - .gitignore            (protects .env and node_modules)
+     - .env.example          (template — NEVER commit real .env to GitHub)
 
-WHAT CUSTOMERS SEE ON cart.html:
-  - Product subtotal
-  - Delivery: ₹100.00 (below ₹1,000) or FREE (₹1,000+)
-  - Total Payable
-  - "Proceed to Checkout" button -> opens checkout.html
-  - Direct link to Return, Replacement & Refund Policy
+2. SET ENVIRONMENT VARIABLES IN VERCEL (REQUIRED!)
+   Vercel Dashboard -> Your Project -> Settings -> Environment Variables:
+     - RAZORPAY_KEY_ID     = your Razorpay Key ID (rzp_test_... / rzp_live_...)
+     - RAZORPAY_KEY_SECRET = your Razorpay Key Secret (server-side ONLY)
+   Then redeploy Vercel so api/create-order.js and api/verify-payment.js pick them up.
 
-GOOGLE MERCHANT CENTER URL:
-  https://madhavmarketingayurveda.in/return-policy.html
+3. LOCAL TESTING (Optional)
+   Create a local .env file (git-ignored) matching .env.example, then run:
+     npm install
+     vercel dev
+   Open http://localhost:3000/cart.html -> add a product -> Proceed to Checkout ->
+   choose "UPI / Cards / Netbanking (Razorpay)" -> complete test payment using
+   Razorpay test mode card/UPI.
 
-MATCHING SHIPPING RULE:
-  - Flat rate: ₹100 for orders below ₹1,000
-  - Free delivery: ₹0 for orders ₹1,000 and above
+4. SECURITY NOTE
+   Because RAZORPAY_KEY_SECRET was shared in chat, regenerate your Razorpay test
+   secret (and use fresh live keys when switching to live mode) inside:
+   Razorpay Dashboard -> Settings -> API Keys.
